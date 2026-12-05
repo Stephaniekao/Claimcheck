@@ -1,0 +1,173 @@
+"""Engine tests: no Streamlit, no GPU, no network.
+
+    python -m unittest discover UI/tests
+"""
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from claimcheck_ui import engine as E  # noqa: E402
+
+
+class InsertedErrorSet(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.examples = {x.id: x for x in E.inserted_examples()}
+
+    def test_all_400_claims_load(self):
+        self.assertEqual(len(self.examples), 400)
+
+    def test_storyboard_b_example_matches_the_slide(self):
+        ex = self.examples["SB-CPB-01"]
+        res = E.verify_baseline(ex)
+        self.assertEqual(len(res.claims), 1)
+        c = res.claims[0]
+        self.assertEqual(c.label, E.UNSUPPORTED)
+        self.assertEqual(c.rule, "same_item_different_amount")
+        self.assertTrue(res.lines[c.evidence[0]].startswith("Total revenues"))  # the line that decided it
+        self.assertEqual(c.reference, E.UNSUPPORTED)
+
+    def test_what_if_flips_the_storyboard_b_claim(self):
+        ex = self.examples["SB-CPB-01"]
+        fixed = ex.answer.replace("revenue for", "segment revenue for").replace(
+            "represented the company's entire revenue of", "was")
+        self.assertEqual(E.what_if_baseline(ex, fixed).label, E.SUPPORTED)
+        self.assertEqual(E.verify_baseline(ex).thresholds, [1 / 3, 2 / 3])
+
+    def test_labels_match_the_logged_baseline_predictions(self):
+        """The interface must give the same labels as the committed validation run."""
+        logged = pd.read_csv(E.PROJECT / "Baseline" / "outputs" / "inserted_predictions_validation.csv")
+        for r in logged.itertuples():
+            res = E.verify_baseline(self.examples[r.claim_id])
+            self.assertEqual(res.claims[0].label, r.pred, r.claim_id)
+
+
+class PastedText(unittest.TestCase):
+    def test_split_and_verify(self):
+        ex = E.custom_example(
+            "Campbell's total revenue in fiscal 2024 was $5.26 billion. Snacks revenue was $4,378 million.",
+            "Meals & Beverages segment revenue for fiscal 2024: $5,258 million.\n"
+            "Snacks segment revenue for fiscal 2024: $4,378 million.\n"
+            "Total revenues for fiscal 2024: $9,636 million.")
+        res = E.verify_baseline(ex)
+        self.assertEqual([c.label for c in res.claims], [E.UNSUPPORTED, E.SUPPORTED])
+        self.assertEqual(ex.answer[res.claims[1].start:res.claims[1].end], res.claims[1].text)
+        self.assertIsNone(res.claims[0].reference)  # pasted text has no gold label
+        self.assertEqual(len(res.needs_review()), 1)
+
+    def test_long_paragraph_becomes_sentences(self):
+        para = " ".join(["Revenue was $5 million in 2023."] * 12)
+        self.assertEqual(len(E.custom_example("x", para).passage), 12)
+
+    def test_no_passage_is_uncertain(self):
+        res = E.verify_baseline(E.custom_example("Revenue was $5 million.", ""))
+        self.assertEqual(res.claims[0].label, E.UNCERTAIN)
+
+
+@unittest.skipUnless(E.ragbench_available(), "RAGBench not downloaded")
+class RAGBench(unittest.TestCase):
+    def test_validation_only_and_references_attach(self):
+        exs = E.ragbench_examples("FinQA", limit=20)
+        self.assertTrue(all("validation" in x.source for x in exs))
+        res = E.verify_baseline(exs[0])
+        self.assertTrue(res.claims)
+        self.assertTrue(any(c.reference is not None for c in res.claims))
+
+
+class FakeDeberta:
+    """Stands in for claimcheck_deberta.model.Verifier: high score when the claim's
+    number is in the passage."""
+    def score(self, claims, passages):
+        text = " ".join(passages[0]["sentences"])
+        s = [0.99 if any(t in text for t in c.split() if t[0].isdigit()) else 0.01 for c in claims.claim]
+        return pd.DataFrame({"score": s, "evidence_used": [text] * len(s)}), 1.0
+
+    def explain(self, claim, passage):
+        return {"key": "0", "sentence": passage["sentences"][0], "sentence_score": 0.9}
+
+
+class Deberta(unittest.TestCase):
+    def test_uses_seed_1_saved_settings(self):
+        self.assertEqual(E.DEBERTA_SEED, "1")
+        self.assertEqual(E.deberta_setting("inserted")["temperature"], 0.65)
+        self.assertIn("temperature", E.deberta_setting("ragbench"))
+
+    def test_wrapper_calibrates_and_thresholds(self):
+        ex = E.custom_example("Revenue was 9,636 million. Profit was 1 billion.", "Total revenues: 9,636 million.")
+        res = E.DebertaVerifier(model=FakeDeberta()).verify(ex)
+        self.assertEqual([c.label for c in res.claims], [E.SUPPORTED, E.UNSUPPORTED])
+        self.assertEqual(res.claims[0].evidence, [0])
+        self.assertTrue(0 <= res.claims[1].score < res.claims[0].score <= 1)
+
+    def test_status_explains_why_off(self):
+        ok, why = E.deberta_status()
+        self.assertIsInstance(why, str)
+        if not ok:
+            self.assertTrue(why)
+
+
+class Feedback(unittest.TestCase):
+    def test_round_trip_and_no_label_change(self):
+        ex = E.custom_example("Revenue was $5 million.", "Revenue: $5 million.")
+        res = E.verify_baseline(ex)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "fb.jsonl"
+            rec = E.feedback_record("s1", ex, res, res.claims[0], "source_only", E.UNSUPPORTED, [0], " too vague ", 12.34)
+            E.save_feedback(rec, path)
+            log = E.load_feedback(path)
+        self.assertEqual(len(log), 1)
+        row = log.iloc[0]
+        self.assertIsNone(row.label_shown)              # source-only mode never showed the label
+        self.assertEqual(row.label, res.claims[0].label)  # feedback is stored, the label is unchanged
+        self.assertEqual(row.comment, "too vague")
+        self.assertEqual(row.better_evidence, [res.lines[0]])
+        self.assertFalse(row.agrees_with_label)
+
+    def test_missing_log_is_empty(self):
+        self.assertTrue(E.load_feedback(Path(tempfile.gettempdir()) / "does-not-exist.jsonl").empty)
+
+
+class StakeholderView(unittest.TestCase):
+    def test_campbell_demo_shows_all_three_labels(self):
+        demo = E.demo_examples()[0]
+        res = E.verify_baseline(demo)
+        self.assertEqual([c.label for c in res.claims], [E.UNSUPPORTED, E.SUPPORTED, E.SUPPORTED, E.UNCERTAIN])
+        self.assertEqual(demo.reference, {})  # stakeholders never see reference labels
+        self.assertEqual(E.summary(res)["headline"], "2 of 4 statements need checking before you rely on this answer.")
+
+    def test_every_rule_has_a_plain_reason(self):
+        rules_used = {"amount_and_keywords_match", "same_item_different_amount", "amount_matches_keywords_partial",
+                      "amount_matches_other_item", "derived_value", "amount_not_in_passage", "no_amount", "no_passage"}
+        self.assertEqual(rules_used, set(E.PLAIN_RULE))
+        self.assertEqual(set(E.RULE_TEXT), set(E.PLAIN_RULE))
+
+    def test_summary_wording(self):
+        ok = E.verify_baseline(E.custom_example("Revenue was $5 million.", "Revenue: $5 million."))
+        self.assertEqual(E.summary(ok)["headline"], "The statement is backed by the cited source.")
+        bad = E.verify_baseline(E.custom_example("Revenue was $6 million.", "Revenue: $5 million."))
+        self.assertEqual(E.summary(bad)["headline"], "This statement needs checking before you rely on it.")
+
+    def test_record_has_no_user_details_and_lists_evidence(self):
+        ex = E.custom_example("Revenue was $6 million.", "Revenue: $5 million.")
+        rec = E.verification_record(ex, E.verify_baseline(ex))
+        self.assertNotIn("session", rec)
+        self.assertEqual(rec["claims"][0]["evidence"], ["Revenue: $5 million."])
+        self.assertIn("not verified as true", rec["note"])
+
+
+@unittest.skipUnless(E.ragbench_available(), "RAGBench not downloaded")
+class RagbenchIds(unittest.TestCase):
+    def test_ids_are_unique(self):
+        for subset in E.RAG_SUBSETS:
+            xs = E.ragbench_examples(subset)
+            self.assertEqual(len(xs), len({x.id for x in xs}), subset)
+
+
+if __name__ == "__main__":
+    unittest.main()

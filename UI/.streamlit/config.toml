@@ -1,0 +1,32 @@
+# ClaimCheck theme: light, matched to the results slides (cream background, navy text, teal accent).
+[theme]
+base = "light"
+primaryColor = "#2E7D7A"
+backgroundColor = "#F7F5F0"
+secondaryBackgroundColor = "#ECEAE3"
+textColor = "#1D2B4F"
+linkColor = "#2E7D7A"
+borderColor = "#DAD6CC"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap"
+headingFontWeights = [800, 700, 600]
+greenColor = "#1F8A5B"
+redColor = "#C0392B"
+orangeColor = "#B7791F"
+
+[theme.sidebar]
+backgroundColor = "#E8EFED"
+secondaryBackgroundColor = "#F7F5F0"
+textColor = "#1D2B4F"
+borderColor = "#CFDAD6"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
