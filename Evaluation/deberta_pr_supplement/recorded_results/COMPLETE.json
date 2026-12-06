@@ -1,0 +1,8 @@
+{
+  "scope": "one supplemental saved-prediction analysis; no raw datasets or model calls",
+  "label_policy": "original_saved_historical_labels_with_known_key_format_limitation",
+  "prediction_inputs_unchanged": true,
+  "evaluator_tests": 2,
+  "metric_rows": 10,
+  "elapsed_seconds": 8.72984500000166
+}

@@ -1,0 +1,4 @@
+{
+  "cases": [],
+  "instructions": "PRIVATE: eight ordinary development cases, not AC1/AC2 or reserved blind material. Each needs case_id, set=A/B, claim, source, human_verified_gold=true, gold=Supported/Unsupported, reserved_blind=false. Each set has two correct and two wrong cases. Humans must verify the gold; do not prefill participant answers."
+}

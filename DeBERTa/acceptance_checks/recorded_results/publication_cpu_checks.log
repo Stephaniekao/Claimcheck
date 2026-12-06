@@ -1,0 +1,47 @@
+test_equivalent_number_is_not_a_verbatim_quote (test_acceptance.QuotationAudit.test_equivalent_number_is_not_a_verbatim_quote) ... ok
+test_exact_unicode_quote_and_offsets (test_acceptance.QuotationAudit.test_exact_unicode_quote_and_offsets) ... ok
+test_fabricated_quote_is_rejected (test_acceptance.QuotationAudit.test_fabricated_quote_is_rejected) ... ok
+test_missing_and_blank_quotes_do_not_pass (test_acceptance.QuotationAudit.test_missing_and_blank_quotes_do_not_pass) ... ok
+test_one_invalid_quote_fails_the_record (test_acceptance.QuotationAudit.test_one_invalid_quote_fails_the_record) ... ok
+test_whitespace_and_case_are_not_silently_normalized (test_acceptance.QuotationAudit.test_whitespace_and_case_are_not_silently_normalized) ... ok
+test_wrong_export_schema_is_rejected (test_acceptance.QuotationAudit.test_wrong_export_schema_is_rejected) ... ok
+test_empty_answer_has_no_invented_claims (test_acceptance.SplitterTrace.test_empty_answer_has_no_invented_claims) ... ok
+test_list_markers_and_windows_newlines (test_acceptance.SplitterTrace.test_list_markers_and_windows_newlines) ... ok
+test_offsets_and_financial_sentence_boundaries (test_acceptance.SplitterTrace.test_offsets_and_financial_sentence_boundaries) ... ok
+test_unicode_and_indented_source_are_preserved (test_acceptance.SplitterTrace.test_unicode_and_indented_source_are_preserved) ... ok
+test_all_error_types_must_have_two (test_closeout_tools.Acceptance.test_all_error_types_must_have_two) ... ok
+test_eight_flags_fail (test_closeout_tools.Acceptance.test_eight_flags_fail) ... ok
+test_empty_materials_do_not_pass (test_closeout_tools.Acceptance.test_empty_materials_do_not_pass) ... ok
+test_exact_but_irrelevant_quote_does_not_count (test_closeout_tools.Acceptance.test_exact_but_irrelevant_quote_does_not_count) ... ok
+test_fabricated_quote_fails (test_closeout_tools.Acceptance.test_fabricated_quote_fails) ... ok
+test_missing_prediction_is_incomplete (test_closeout_tools.Acceptance.test_missing_prediction_is_incomplete) ... ok
+test_nine_lenient_flags_pass_even_with_five_strict (test_closeout_tools.Acceptance.test_nine_lenient_flags_pass_even_with_five_strict) ... ok
+test_two_false_alarms_fail_ac2 (test_closeout_tools.Acceptance.test_two_false_alarms_fail_ac2) ... ok
+test_unannotated_answer_text_does_not_pass (test_closeout_tools.Acceptance.test_unannotated_answer_text_does_not_pass) ... ok
+test_uncertain_above_one_third_fails_ac2 (test_closeout_tools.Acceptance.test_uncertain_above_one_third_fails_ac2) ... ok
+test_all_supported_claims_do_not_produce_auroc (test_closeout_tools.FinanceBenchReadiness.test_all_supported_claims_do_not_produce_auroc) ... ok
+test_blind_id_overlap_is_rejected (test_closeout_tools.FinanceBenchReadiness.test_blind_id_overlap_is_rejected) ... ok
+test_empty_manifest_does_not_enable_evaluation (test_closeout_tools.FinanceBenchReadiness.test_empty_manifest_does_not_enable_evaluation) ... ok
+test_assignments_counterbalance_cases_and_mode (test_closeout_tools.PersonWithAI.test_assignments_counterbalance_cases_and_mode) ... ok
+test_duplicates_rejected (test_closeout_tools.PersonWithAI.test_duplicates_rejected) ... ok
+test_formula_and_descriptive_limit (test_closeout_tools.PersonWithAI.test_formula_and_descriptive_limit) ... ok
+test_missing_time_not_imputed (test_closeout_tools.PersonWithAI.test_missing_time_not_imputed) ... ok
+test_missing_trials_do_not_become_complete (test_closeout_tools.PersonWithAI.test_missing_trials_do_not_become_complete) ... ok
+test_no_consent_rejected (test_closeout_tools.PersonWithAI.test_no_consent_rejected) ... ok
+test_no_real_data_is_not_run (test_closeout_tools.PersonWithAI.test_no_real_data_is_not_run) ... ok
+test_reserved_blind_data_not_used_for_walkthrough (test_closeout_tools.PersonWithAI.test_reserved_blind_data_not_used_for_walkthrough) ... ok
+test_company_and_country_abbreviations_do_not_split (test_splitter.Splitter.test_company_and_country_abbreviations_do_not_split) ... ok
+test_decimals_and_amounts_do_not_split (test_splitter.Splitter.test_decimals_and_amounts_do_not_split) ... ok
+test_empty_answer (test_splitter.Splitter.test_empty_answer) ... ok
+test_list_items_are_separate_claims_without_markers (test_splitter.Splitter.test_list_items_are_separate_claims_without_markers) ... ok
+test_lowercase_after_period_does_not_split (test_splitter.Splitter.test_lowercase_after_period_does_not_split) ... ok
+test_offsets_point_back_into_the_answer (test_splitter.Splitter.test_offsets_point_back_into_the_answer) ... ok
+test_one_claim_per_sentence (test_splitter.Splitter.test_one_claim_per_sentence) ... ok
+test_sentence_starting_with_a_number_or_dollar (test_splitter.Splitter.test_sentence_starting_with_a_number_or_dollar) ... ok
+test_identity_draw_equals_metrics_average_precision (test_precision_recall.Bootstrap.test_identity_draw_equals_metrics_average_precision) ... ok
+test_threshold_comes_from_validation_only (test_precision_recall.Bootstrap.test_threshold_comes_from_validation_only) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.092s
+
+OK

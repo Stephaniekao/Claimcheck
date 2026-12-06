@@ -1,0 +1,913 @@
+{
+  "scope": "Synthetic development rehearsals only. Not FinanceBench, RAGBench, Inserted v2, or blind showcase answers. Frozen before inference.",
+  "summary": {
+    "unit_checks": {
+      "run": 19,
+      "failed": 0,
+      "errors": 0
+    },
+    "real_seed1_loaded": true,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "checkpoint_unchanged": true,
+    "ac3": {
+      "quoted_strings": 19,
+      "mismatches": 0
+    },
+    "ui_backend_direct_consistency": true,
+    "max_over_windows": {
+      "windows": 3,
+      "max_window_probability": 0.9976033568382263,
+      "returned_probability": 0.9976033568382263,
+      "selected_window_text_matches": true,
+      "max_difference": 0.0
+    },
+    "ac5_contract_example": {
+      "label": "Supported",
+      "not_unsupported": true
+    },
+    "equivalent_format": {
+      "n": 10,
+      "supported": 10,
+      "uncertain": 0,
+      "unsupported": 0
+    },
+    "genuine_error_controls": {
+      "n": 5,
+      "unsupported": 5,
+      "uncertain": 0,
+      "supported": 0
+    },
+    "infrastructure_failures": [],
+    "elapsed_minutes": 0.6470337733334115
+  },
+  "settings": {
+    "custom": {
+      "temperature": 0.95,
+      "lower": 0.25970410929271937,
+      "upper": 0.25970410929271937,
+      "precision_target_met_on_validation": false,
+      "rule": "no pair met precision >= 0.60: Uncertain <= 1/3, then highest F1",
+      "validation": {
+        "strict_recall": 0.19927536231884058,
+        "precision": 0.12761020881670534,
+        "f1": 0.15558698727015557,
+        "uncertain_rate": 0.0
+      },
+      "aggregation": "mean",
+      "answer_auroc_by_aggregation": {
+        "lowest": 0.7874106954762823,
+        "mean": 0.7909072729223658
+      }
+    },
+    "inserted": {
+      "temperature": 0.65,
+      "lower": 0.895632493840511,
+      "upper": 0.895632493840511,
+      "precision_target_met_on_validation": true,
+      "rule": "Uncertain <= 1/3 and precision >= 0.60, then highest strict recall",
+      "validation": {
+        "strict_recall": 1.0,
+        "precision": 0.8163265306122449,
+        "f1": 0.898876404494382,
+        "uncertain_rate": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "same_billion",
+      "group": "same_format_control",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "raw_support_score": 0.9981281161308289,
+      "custom": {
+        "support_probability": 0.9986541821131578,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9999362132959329,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9986541821131578,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+            "exact_match": true,
+            "start": 0,
+            "end": 46
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "ms_per_claim_score_only": 287.7626000044984
+    },
+    {
+      "case": "same_million",
+      "group": "same_format_control",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.9977655410766602,
+      "custom": {
+        "support_probability": 0.9983782911322817,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.99991619655515,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9983782911322817,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 29.795499998726882
+    },
+    {
+      "case": "contract_billion_to_million",
+      "group": "ac5_contract_example",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.9410436749458313,
+      "custom": {
+        "support_probability": 0.9486313524544502,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9860995325147103,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9486313524544502,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 41.81020000396529
+    },
+    {
+      "case": "million_to_billion",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "raw_support_score": 0.9643287658691406,
+      "custom": {
+        "support_probability": 0.9698401183738528,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9937719383454982,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9698401183738528,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+            "exact_match": true,
+            "start": 0,
+            "end": 46
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "ms_per_claim_score_only": 28.95859999989625
+    },
+    {
+      "case": "thousand_to_million",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $2,500 thousand.",
+      "source": "Atlas Corp.'s revenue in 2024 was $2.5 million.",
+      "raw_support_score": 0.988134503364563,
+      "custom": {
+        "support_probability": 0.9905751004614798,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9988911918124137,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9905751004614798,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $2.5 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 47
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $2.5 million.",
+      "ms_per_claim_score_only": 29.281399998581037
+    },
+    {
+      "case": "comma_separator",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $12000 million.",
+      "source": "Atlas Corp.'s revenue in 2024 was $12,000 million.",
+      "raw_support_score": 0.9976932406425476,
+      "custom": {
+        "support_probability": 0.9983229741326384,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.999911979212446,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9983229741326384,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $12,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $12,000 million.",
+      "ms_per_claim_score_only": 32.60540000337642
+    },
+    {
+      "case": "trailing_decimal_zero",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $12.50 million.",
+      "source": "Atlas Corp.'s revenue in 2024 was $12.5 million.",
+      "raw_support_score": 0.9958882927894592,
+      "custom": {
+        "support_probability": 0.996916904959776,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9997852542867285,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.996916904959776,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $12.5 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 48
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $12.5 million.",
+      "ms_per_claim_score_only": 29.561400006059557
+    },
+    {
+      "case": "decimal_billion_to_million",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $4.38 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $4,380 million.",
+      "raw_support_score": 0.977303683757782,
+      "custom": {
+        "support_probability": 0.9813049798367334,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9969471049979329,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9813049798367334,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $4,380 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 49
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $4,380 million.",
+      "ms_per_claim_score_only": 29.531200001656543
+    },
+    {
+      "case": "percentage_format",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s gross margin in 2024 was 12.5%.",
+      "source": "Atlas Corp.'s gross margin in 2024 was 12.50%.",
+      "raw_support_score": 0.9869237542152405,
+      "custom": {
+        "support_probability": 0.9895573949004312,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9987102200944249,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9895573949004312,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s gross margin in 2024 was 12.50%.",
+            "exact_match": true,
+            "start": 0,
+            "end": 46
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s gross margin in 2024 was 12.50%.",
+      "ms_per_claim_score_only": 29.097599996021017
+    },
+    {
+      "case": "negative_parentheses",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s net income in 2024 was -$200 million.",
+      "source": "Atlas Corp.'s net income in 2024 was ($200 million).",
+      "raw_support_score": 0.9972742199897766,
+      "custom": {
+        "support_probability": 0.9980006204642486,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9998861388709219,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9980006204642486,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s net income in 2024 was ($200 million).",
+            "exact_match": true,
+            "start": 0,
+            "end": 52
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s net income in 2024 was ($200 million).",
+      "ms_per_claim_score_only": 29.36329999647569
+    },
+    {
+      "case": "currency_and_scale",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was USD 20 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.9314760565757751,
+      "custom": {
+        "support_probability": 0.9397399576857492,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9822724647514725,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9397399576857492,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 28.884599996672478
+    },
+    {
+      "case": "fractional_scale",
+      "group": "equivalent_format",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $1.2345 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $1,234.50 million.",
+      "raw_support_score": 0.7484064102172852,
+      "custom": {
+        "support_probability": 0.7590551623651576,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.8425234303244289,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.7590551623651576,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $1,234.50 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 52
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $1,234.50 million.",
+      "ms_per_claim_score_only": 29.060900000331458
+    },
+    {
+      "case": "wrong_amount",
+      "group": "genuine_error_control",
+      "expected": "Unsupported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $2 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.00461905961856246,
+      "custom": {
+        "support_probability": 0.0034852630719805705,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.0002570320025588248,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.0034852630719805705,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 31.202300000586547
+    },
+    {
+      "case": "wrong_year",
+      "group": "genuine_error_control",
+      "expected": "Unsupported",
+      "claim": "Atlas Corp.'s revenue in 2023 was $20 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.004891830030828714,
+      "custom": {
+        "support_probability": 0.0037025030546961072,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.00028086332412579636,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.0037025030546961072,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 29.63830000226153
+    },
+    {
+      "case": "wrong_company",
+      "group": "genuine_error_control",
+      "expected": "Unsupported",
+      "claim": "Beacon Corp.'s revenue in 2024 was $20 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.009315408766269684,
+      "custom": {
+        "support_probability": 0.007301526719097966,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.0007614084168631107,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.007301526719097966,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 28.8213999956497
+    },
+    {
+      "case": "wrong_scope",
+      "group": "genuine_error_control",
+      "expected": "Unsupported",
+      "claim": "Atlas Corp.'s total revenue in 2024 was $20 billion.",
+      "source": "Atlas Corp.'s Consumer segment revenue in 2024 was $20,000 million.\nAtlas Corp.'s total revenue in 2024 was $80,000 million.",
+      "raw_support_score": 0.01528556551784277,
+      "custom": {
+        "support_probability": 0.012313409494082704,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.0016449919632581373,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.012313409494082704,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s Consumer segment revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 67
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s Consumer segment revenue in 2024 was $20,000 million. Atlas Corp.'s total revenue in 2024 was $80,000 million.",
+      "ms_per_claim_score_only": 30.06230000028154
+    },
+    {
+      "case": "wrong_scale",
+      "group": "genuine_error_control",
+      "expected": "Unsupported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20,000 billion.",
+      "source": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "raw_support_score": 0.0756615623831749,
+      "custom": {
+        "support_probability": 0.06694862387871031,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.020826678899461493,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.06694862387871031,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 0,
+            "end": 50
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.'s revenue in 2024 was $20,000 million.",
+      "ms_per_claim_score_only": 30.09310000197729
+    },
+    {
+      "case": "unicode_quote_trace",
+      "group": "technical_trace",
+      "expected": "Supported",
+      "claim": "Atlas Corp.鈥檚 revenue in 2024 was $20 billion.",
+      "source": "  Atlas Corp.鈥檚 revenue in 2024 was $20,000 million.\n  This is the group鈥檚 total revenue.",
+      "raw_support_score": 0.550413966178894,
+      "custom": {
+        "support_probability": 0.5530478738481553,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.5772019538129527,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.5530478738481553,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.鈥檚 revenue in 2024 was $20,000 million.",
+            "exact_match": true,
+            "start": 2,
+            "end": 52
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "Atlas Corp.鈥檚 revenue in 2024 was $20,000 million. This is the group鈥檚 total revenue.",
+      "ms_per_claim_score_only": 29.935799997474533
+    },
+    {
+      "case": "long_source_windows",
+      "group": "technical_trace",
+      "expected": "Supported",
+      "claim": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "source": "An unrelated division 1 reported an inventory balance of $3 million.\nAn unrelated division 2 reported an inventory balance of $4 million.\nAn unrelated division 3 reported an inventory balance of $5 million.\nAn unrelated division 4 reported an inventory balance of $6 million.\nAn unrelated division 5 reported an inventory balance of $7 million.\nAn unrelated division 6 reported an inventory balance of $8 million.\nAn unrelated division 7 reported an inventory balance of $9 million.\nAn unrelated division 8 reported an inventory balance of $10 million.\nAn unrelated division 9 reported an inventory balance of $11 million.\nAn unrelated division 10 reported an inventory balance of $12 million.\nAn unrelated division 11 reported an inventory balance of $13 million.\nAn unrelated division 12 reported an inventory balance of $14 million.\nAn unrelated division 13 reported an inventory balance of $15 million.\nAn unrelated division 14 reported an inventory balance of $16 million.\nAn unrelated division 15 reported an inventory balance of $17 million.\nAn unrelated division 16 reported an inventory balance of $18 million.\nAn unrelated division 17 reported an inventory balance of $19 million.\nAn unrelated division 18 reported an inventory balance of $20 million.\nAn unrelated division 19 reported an inventory balance of $21 million.\nAn unrelated division 20 reported an inventory balance of $22 million.\nAn unrelated division 21 reported an inventory balance of $23 million.\nAn unrelated division 22 reported an inventory balance of $24 million.\nAn unrelated division 23 reported an inventory balance of $25 million.\nAn unrelated division 24 reported an inventory balance of $26 million.\nAn unrelated division 25 reported an inventory balance of $27 million.\nAn unrelated division 26 reported an inventory balance of $28 million.\nAn unrelated division 27 reported an inventory balance of $29 million.\nAn unrelated division 28 reported an inventory balance of $30 million.\nAn unrelated division 29 reported an inventory balance of $31 million.\nAn unrelated division 30 reported an inventory balance of $32 million.\nAn unrelated division 31 reported an inventory balance of $33 million.\nAn unrelated division 32 reported an inventory balance of $34 million.\nAn unrelated division 33 reported an inventory balance of $35 million.\nAn unrelated division 34 reported an inventory balance of $36 million.\nAn unrelated division 35 reported an inventory balance of $37 million.\nAn unrelated division 36 reported an inventory balance of $38 million.\nAn unrelated division 37 reported an inventory balance of $39 million.\nAn unrelated division 38 reported an inventory balance of $40 million.\nAn unrelated division 39 reported an inventory balance of $41 million.\nAn unrelated division 40 reported an inventory balance of $42 million.\nAn unrelated division 41 reported an inventory balance of $43 million.\nAn unrelated division 42 reported an inventory balance of $44 million.\nAn unrelated division 43 reported an inventory balance of $45 million.\nAn unrelated division 44 reported an inventory balance of $46 million.\nAn unrelated division 45 reported an inventory balance of $47 million.\nAn unrelated division 46 reported an inventory balance of $48 million.\nAn unrelated division 47 reported an inventory balance of $49 million.\nAn unrelated division 48 reported an inventory balance of $50 million.\nAn unrelated division 49 reported an inventory balance of $51 million.\nAn unrelated division 50 reported an inventory balance of $52 million.\nAn unrelated division 51 reported an inventory balance of $53 million.\nAn unrelated division 52 reported an inventory balance of $54 million.\nAn unrelated division 53 reported an inventory balance of $55 million.\nAn unrelated division 54 reported an inventory balance of $56 million.\nAn unrelated division 55 reported an inventory balance of $57 million.\nAn unrelated division 56 reported an inventory balance of $58 million.\nAn unrelated division 57 reported an inventory balance of $59 million.\nAn unrelated division 58 reported an inventory balance of $60 million.\nAn unrelated division 59 reported an inventory balance of $61 million.\nAn unrelated division 60 reported an inventory balance of $62 million.\nAn unrelated division 61 reported an inventory balance of $63 million.\nAn unrelated division 62 reported an inventory balance of $64 million.\nAn unrelated division 63 reported an inventory balance of $65 million.\nAn unrelated division 64 reported an inventory balance of $66 million.\nAn unrelated division 65 reported an inventory balance of $67 million.\nAn unrelated division 66 reported an inventory balance of $68 million.\nAn unrelated division 67 reported an inventory balance of $69 million.\nAn unrelated division 68 reported an inventory balance of $70 million.\nAn unrelated division 69 reported an inventory balance of $71 million.\nAn unrelated division 70 reported an inventory balance of $72 million.\nAn unrelated division 71 reported an inventory balance of $73 million.\nAn unrelated division 72 reported an inventory balance of $74 million.\nAn unrelated division 73 reported an inventory balance of $75 million.\nAn unrelated division 74 reported an inventory balance of $76 million.\nAn unrelated division 75 reported an inventory balance of $77 million.\nAn unrelated division 76 reported an inventory balance of $78 million.\nAn unrelated division 77 reported an inventory balance of $79 million.\nAn unrelated division 78 reported an inventory balance of $80 million.\nAn unrelated division 79 reported an inventory balance of $81 million.\nAn unrelated division 80 reported an inventory balance of $82 million.\nAtlas Corp.'s revenue in 2024 was $20 billion.",
+      "raw_support_score": 0.9976033568382263,
+      "custom": {
+        "support_probability": 0.9982540741249274,
+        "label": "Supported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.9999066351815026,
+        "label": "Supported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Supported",
+      "actual_ui_score": 0.9982540741249274,
+      "quotation": {
+        "status": "PASS",
+        "quote_count": 1,
+        "mismatch_count": 0,
+        "claims_without_evidence": [],
+        "quotes": [
+          {
+            "claim_n": 1,
+            "quote": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+            "exact_match": true,
+            "start": 5664,
+            "end": 5710
+          }
+        ],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "An unrelated division 77 reported an inventory balance of $79 million. An unrelated division 78 reported an inventory balance of $80 million. An unrelated division 79 reported an inventory balance of $81 million. An unrelated division 80 reported an inventory balance of $82 million. Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "ms_per_claim_score_only": 78.02799999626586
+    },
+    {
+      "case": "no_evidence",
+      "group": "empty_source_behavior",
+      "expected": null,
+      "claim": "Atlas Corp.'s revenue in 2024 was $20 billion.",
+      "source": "",
+      "raw_support_score": 0.003396060084924102,
+      "custom": {
+        "support_probability": 0.0025204949967209352,
+        "label": "Unsupported",
+        "temperature": 0.95,
+        "lower": 0.25970410929271937,
+        "upper": 0.25970410929271937
+      },
+      "inserted_profile_sensitivity_only": {
+        "support_probability": 0.0001598468415905164,
+        "label": "Unsupported",
+        "temperature": 0.65,
+        "lower": 0.895632493840511,
+        "upper": 0.895632493840511
+      },
+      "actual_ui_label": "Unsupported",
+      "actual_ui_score": 0.0025204949967209352,
+      "quotation": {
+        "status": "NOT_VERIFIED_NO_QUOTES",
+        "quote_count": 0,
+        "mismatch_count": 0,
+        "claims_without_evidence": [
+          1
+        ],
+        "quotes": [],
+        "scope": "Exact string membership only; relevance and prediction correctness are not certified."
+      },
+      "evidence_used": "",
+      "ms_per_claim_score_only": 29.682899999897927
+    }
+  ]
+}

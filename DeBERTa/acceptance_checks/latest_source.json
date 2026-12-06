@@ -1,0 +1,73 @@
+{
+  "github_main": "c31798cf88af1d8b8076bd8e1621650f34600a5f",
+  "files": [
+    {
+      "path": "Baseline/claimcheck_baseline/evidence.py",
+      "git_blob_sha": "fd70643f4dce15d863ee762b9dd2f84d2d547ab2"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/keywords.py",
+      "git_blob_sha": "df1132e5147deb9eb8bbf1e8467f7b83326b9b52"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/metrics.py",
+      "git_blob_sha": "4bc9a6aef41ce269e19c7008bc80ecf7f94baf17"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/normalize.py",
+      "git_blob_sha": "9c657bbaf6c07eb7d7fb6852e7d2c2ae8e88f831"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/provenance.py",
+      "git_blob_sha": "1d7ae39df224ab40f3dc216d42d3ed548b1299ba"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/rules.py",
+      "git_blob_sha": "f2ad2d15231e7ce6fc93aec0c153e70b5e45846f"
+    },
+    {
+      "path": "Baseline/claimcheck_baseline/score.py",
+      "git_blob_sha": "2dc8d923785c3548a1b2a70c1bc3e130427c8d99"
+    },
+    {
+      "path": "ClaimSplitter/claimcheck_splitter/split.py",
+      "git_blob_sha": "77b614427be4e1c376e5c33a2b7421dc59139dd9"
+    },
+    {
+      "path": "ClaimSplitter/tests/test_splitter.py",
+      "git_blob_sha": "0b839563bdb28db898a1de56e0252d8601856c64"
+    },
+    {
+      "path": "DeBERTa/claimcheck_deberta/calibration.py",
+      "git_blob_sha": "55ab6997ddb45a49c50853d5b465f3a5933a8c1b"
+    },
+    {
+      "path": "DeBERTa/claimcheck_deberta/data.py",
+      "git_blob_sha": "3f5d65489ca0630f17e8761a70c6e91dbe08118d"
+    },
+    {
+      "path": "DeBERTa/claimcheck_deberta/model.py",
+      "git_blob_sha": "4338efd71b08bef08d9f0209eea37299c8db5820"
+    },
+    {
+      "path": "DeBERTa/claimcheck_deberta/report.py",
+      "git_blob_sha": "36f1d038a7b290ad0b0c30949ccec8325adfbd56"
+    },
+    {
+      "path": "DeBERTa/claimcheck_deberta/windows.py",
+      "git_blob_sha": "f3933de15b132f9654f124356737d2a0f80d6cc0"
+    },
+    {
+      "path": "DeBERTa/results/inserted_setting.json",
+      "git_blob_sha": "a1cc7b7a1fda8f7f41df64ce7af422a95ff198be"
+    },
+    {
+      "path": "DeBERTa/results/ragbench_setting.json",
+      "git_blob_sha": "ca741b5cafa7e60666826a3b42d73274a2bb8d84"
+    },
+    {
+      "path": "UI/claimcheck_ui/engine.py",
+      "git_blob_sha": "e16a97e4264347937da5fdaab0bafb2c79f79a4d"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "started_at_utc": "2026-12-06T04:25:27.673348+00:00",
+  "github_source_main": "c31798cf88af1d8b8076bd8e1621650f34600a5f",
+  "checkpoint_sha256": {
+    "model.safetensors": "8e4d692ae282529bb829b01fbc48b1e805d15393365775d428bdedbd31087a94",
+    "config.json": "c719b3c0b8e8a3ff9ddb8969b11c3c706a64688b7357e29f388540ac768bf758",
+    "tokenizer.json": "a905d670c82eada705e03329d5600d6256bdf38097840af88fcf2d361b95d7b6",
+    "tokenizer_config.json": "5e4be750d1da7a535c7d2aabcc25f75e0837a0d95078ec704b80384ae7a6f7c2"
+  },
+  "scope": "Synthetic development rehearsals only. Not FinanceBench, RAGBench, Inserted v2, or blind showcase answers. Frozen before inference.",
+  "no_training": true,
+  "no_threshold_fitting": true,
+  "no_official_dataset_access": true,
+  "main_profile": "custom/pasted text uses saved RAGBench seed1 settings; Inserted settings reported as fixed secondary sensitivity only",
+  "checkpoint_folder": "lr1e-05_ep2_seed1",
+  "executed_source_sha256": {
+    "Baseline/claimcheck_baseline/evidence.py": "9d34e3b243fe19da8c8cdea2923cf33f810aafb9c5c7415bdb59794092b4820c",
+    "Baseline/claimcheck_baseline/keywords.py": "2b50cebf1623d4c75f398f5388b6c93f791252396a1c27e1dbbcb3d89caef5bb",
+    "Baseline/claimcheck_baseline/metrics.py": "d4d00d93194db5208ba2b5f72850b4d0d37fc07ef841463ecf69a5cfce21faa9",
+    "Baseline/claimcheck_baseline/normalize.py": "65685ee5d62b72ce6b1bb6b564e16f23a5dc2bb524127fde9368fdbb92a3d17e",
+    "Baseline/claimcheck_baseline/provenance.py": "d246cf17c070abff0970061a7eefa0fb0ed84f09de83afa8797d174bf08b342d",
+    "Baseline/claimcheck_baseline/rules.py": "5e763160f032f7b28377531003cb9d7e8799ad8a79fd0e6dcdf074cfd1ad83d9",
+    "Baseline/claimcheck_baseline/score.py": "606150e62b340cd9d857520ee2a98975bf93258a3c89a211832eeb4dae4025ce",
+    "ClaimSplitter/claimcheck_splitter/split.py": "44b6646c58e82a5af0c35872c2ca27537b01dbce853b7202bed67531c6f09e2b",
+    "ClaimSplitter/tests/test_splitter.py": "cde40cbc3667dab91a8496f9cdeacfe7c68fb0ade0d2a379084ccb69cc2f8e20",
+    "DeBERTa/claimcheck_deberta/calibration.py": "401e228c5e245c49360502f5c797939f1ff7a6cd353a56a587d218c0aafcacfe",
+    "DeBERTa/claimcheck_deberta/data.py": "34c4d0f704da787cb214de8ea8abd1c8d9a4b9f44b2a32f3d33214ad405d7808",
+    "DeBERTa/claimcheck_deberta/model.py": "e683af3da328027aff1bae29810cc46bc7821aacd42b94c50cbae487f784f549",
+    "DeBERTa/claimcheck_deberta/report.py": "96dae26cfec17f7f6be35c64bb086158067885807102e7a230ab6b1aef3bb365",
+    "DeBERTa/claimcheck_deberta/windows.py": "a2230a2720ec0e1ddf6b0cb471391cc6dcd2a3e825c227d70baee94cfad99aa6",
+    "DeBERTa/results/inserted_setting.json": "dd04caf315ad4568217c5290fc57a6ebb6e50de27b78f8b2f4be2ad01893ef87",
+    "DeBERTa/results/ragbench_setting.json": "851dec0986371cc55873759f619c4898d261bbc313069ccea842597a7aa1028b",
+    "UI/claimcheck_ui/engine.py": "89f93e40e26dd9a88fc5082d324285da6e65d8daa93eda9a742794ce425ff629"
+  },
+  "harness_sha256": {
+    "cases.json": "f59a75e41a141aebc8f5d33f7b6c275bc6028be89e7937ffef22902ec7a003df",
+    "check_quote_exactness.py": "17ac76f84c5ef7c482cae94b6916dbdf5d7e49a5cb38fac2149399678abbe749",
+    "latest_source.json": "46c4371dea33cb41c950551ba8562c091414fffac9898fc11714200098eccf72",
+    "README.md": "5adb5594951f6f94f931417ea6504be990bb89b75096d8cc4449244e8096c36a",
+    "run_model_checks.py": "cbe95bd1f9b6cb8e317ae423d17b9e64c87cdb461d22c9fc4805594dbcec79b2",
+    "test_acceptance.py": "4c034bbd68f30282c3a38d093a1feedd94c1ee4ad1e805c5e512f0d5d969678b"
+  },
+  "finished_at_utc": "2026-12-06T04:26:05.161595+00:00",
+  "source_unchanged": true,
+  "weights_unchanged": true
+}

@@ -1,0 +1,5 @@
+{
+  "human_confirmed_not_used_for_development": false,
+  "examples": [],
+  "instructions": "Human-prepared private data only: 3 group=blind_errors and 2 group=correct_answers. Each example needs example_id, group, record_file, answer, source, and gold_claims. Each gold claim needs n, text, label; Unsupported claims also need error_type and preferably relevant_evidence_quotes. Never publish the completed manifest."
+}

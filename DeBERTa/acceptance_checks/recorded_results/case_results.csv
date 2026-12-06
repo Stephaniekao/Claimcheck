@@ -1,0 +1,103 @@
+﻿case,group,expected,actual_ui_label,actual_ui_score,raw_support_score,inserted_label,quotation_status,claim,source,selected_quote
+same_billion,same_format_control,Supported,Supported,0.9986541821131578,0.9981281161308289,Supported,PASS,Atlas Corp.'s revenue in 2024 was $20 billion.,Atlas Corp.'s revenue in 2024 was $20 billion.,Atlas Corp.'s revenue in 2024 was $20 billion.
+same_million,same_format_control,Supported,Supported,0.9983782911322817,0.9977655410766602,Supported,PASS,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+contract_billion_to_million,ac5_contract_example,Supported,Supported,0.9486313524544502,0.9410436749458313,Supported,PASS,Atlas Corp.'s revenue in 2024 was $20 billion.,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+million_to_billion,equivalent_format,Supported,Supported,0.9698401183738528,0.9643287658691406,Supported,PASS,"Atlas Corp.'s revenue in 2024 was $20,000 million.",Atlas Corp.'s revenue in 2024 was $20 billion.,Atlas Corp.'s revenue in 2024 was $20 billion.
+thousand_to_million,equivalent_format,Supported,Supported,0.9905751004614798,0.988134503364563,Supported,PASS,"Atlas Corp.'s revenue in 2024 was $2,500 thousand.",Atlas Corp.'s revenue in 2024 was $2.5 million.,Atlas Corp.'s revenue in 2024 was $2.5 million.
+comma_separator,equivalent_format,Supported,Supported,0.9983229741326384,0.9976932406425476,Supported,PASS,Atlas Corp.'s revenue in 2024 was $12000 million.,"Atlas Corp.'s revenue in 2024 was $12,000 million.","Atlas Corp.'s revenue in 2024 was $12,000 million."
+trailing_decimal_zero,equivalent_format,Supported,Supported,0.996916904959776,0.9958882927894592,Supported,PASS,Atlas Corp.'s revenue in 2024 was $12.50 million.,Atlas Corp.'s revenue in 2024 was $12.5 million.,Atlas Corp.'s revenue in 2024 was $12.5 million.
+decimal_billion_to_million,equivalent_format,Supported,Supported,0.9813049798367334,0.977303683757782,Supported,PASS,Atlas Corp.'s revenue in 2024 was $4.38 billion.,"Atlas Corp.'s revenue in 2024 was $4,380 million.","Atlas Corp.'s revenue in 2024 was $4,380 million."
+percentage_format,equivalent_format,Supported,Supported,0.9895573949004312,0.9869237542152405,Supported,PASS,Atlas Corp.'s gross margin in 2024 was 12.5%.,Atlas Corp.'s gross margin in 2024 was 12.50%.,Atlas Corp.'s gross margin in 2024 was 12.50%.
+negative_parentheses,equivalent_format,Supported,Supported,0.9980006204642486,0.9972742199897766,Supported,PASS,Atlas Corp.'s net income in 2024 was -$200 million.,Atlas Corp.'s net income in 2024 was ($200 million).,Atlas Corp.'s net income in 2024 was ($200 million).
+currency_and_scale,equivalent_format,Supported,Supported,0.9397399576857492,0.9314760565757751,Supported,PASS,Atlas Corp.'s revenue in 2024 was USD 20 billion.,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+fractional_scale,equivalent_format,Supported,Supported,0.7590551623651576,0.7484064102172852,Unsupported,PASS,Atlas Corp.'s revenue in 2024 was $1.2345 billion.,"Atlas Corp.'s revenue in 2024 was $1,234.50 million.","Atlas Corp.'s revenue in 2024 was $1,234.50 million."
+wrong_amount,genuine_error_control,Unsupported,Unsupported,0.0034852630719805705,0.00461905961856246,Unsupported,PASS,Atlas Corp.'s revenue in 2024 was $2 billion.,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+wrong_year,genuine_error_control,Unsupported,Unsupported,0.0037025030546961072,0.004891830030828714,Unsupported,PASS,Atlas Corp.'s revenue in 2023 was $20 billion.,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+wrong_company,genuine_error_control,Unsupported,Unsupported,0.007301526719097966,0.009315408766269684,Unsupported,PASS,Beacon Corp.'s revenue in 2024 was $20 billion.,"Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+wrong_scope,genuine_error_control,Unsupported,Unsupported,0.012313409494082704,0.01528556551784277,Unsupported,PASS,Atlas Corp.'s total revenue in 2024 was $20 billion.,"Atlas Corp.'s Consumer segment revenue in 2024 was $20,000 million.
+Atlas Corp.'s total revenue in 2024 was $80,000 million.","Atlas Corp.'s Consumer segment revenue in 2024 was $20,000 million."
+wrong_scale,genuine_error_control,Unsupported,Unsupported,0.06694862387871031,0.0756615623831749,Unsupported,PASS,"Atlas Corp.'s revenue in 2024 was $20,000 billion.","Atlas Corp.'s revenue in 2024 was $20,000 million.","Atlas Corp.'s revenue in 2024 was $20,000 million."
+unicode_quote_trace,technical_trace,Supported,Supported,0.5530478738481553,0.550413966178894,Unsupported,PASS,Atlas Corp.鈥檚 revenue in 2024 was $20 billion.,"  Atlas Corp.鈥檚 revenue in 2024 was $20,000 million.
+  This is the group鈥檚 total revenue.","Atlas Corp.鈥檚 revenue in 2024 was $20,000 million."
+long_source_windows,technical_trace,Supported,Supported,0.9982540741249274,0.9976033568382263,Supported,PASS,Atlas Corp.'s revenue in 2024 was $20 billion.,"An unrelated division 1 reported an inventory balance of $3 million.
+An unrelated division 2 reported an inventory balance of $4 million.
+An unrelated division 3 reported an inventory balance of $5 million.
+An unrelated division 4 reported an inventory balance of $6 million.
+An unrelated division 5 reported an inventory balance of $7 million.
+An unrelated division 6 reported an inventory balance of $8 million.
+An unrelated division 7 reported an inventory balance of $9 million.
+An unrelated division 8 reported an inventory balance of $10 million.
+An unrelated division 9 reported an inventory balance of $11 million.
+An unrelated division 10 reported an inventory balance of $12 million.
+An unrelated division 11 reported an inventory balance of $13 million.
+An unrelated division 12 reported an inventory balance of $14 million.
+An unrelated division 13 reported an inventory balance of $15 million.
+An unrelated division 14 reported an inventory balance of $16 million.
+An unrelated division 15 reported an inventory balance of $17 million.
+An unrelated division 16 reported an inventory balance of $18 million.
+An unrelated division 17 reported an inventory balance of $19 million.
+An unrelated division 18 reported an inventory balance of $20 million.
+An unrelated division 19 reported an inventory balance of $21 million.
+An unrelated division 20 reported an inventory balance of $22 million.
+An unrelated division 21 reported an inventory balance of $23 million.
+An unrelated division 22 reported an inventory balance of $24 million.
+An unrelated division 23 reported an inventory balance of $25 million.
+An unrelated division 24 reported an inventory balance of $26 million.
+An unrelated division 25 reported an inventory balance of $27 million.
+An unrelated division 26 reported an inventory balance of $28 million.
+An unrelated division 27 reported an inventory balance of $29 million.
+An unrelated division 28 reported an inventory balance of $30 million.
+An unrelated division 29 reported an inventory balance of $31 million.
+An unrelated division 30 reported an inventory balance of $32 million.
+An unrelated division 31 reported an inventory balance of $33 million.
+An unrelated division 32 reported an inventory balance of $34 million.
+An unrelated division 33 reported an inventory balance of $35 million.
+An unrelated division 34 reported an inventory balance of $36 million.
+An unrelated division 35 reported an inventory balance of $37 million.
+An unrelated division 36 reported an inventory balance of $38 million.
+An unrelated division 37 reported an inventory balance of $39 million.
+An unrelated division 38 reported an inventory balance of $40 million.
+An unrelated division 39 reported an inventory balance of $41 million.
+An unrelated division 40 reported an inventory balance of $42 million.
+An unrelated division 41 reported an inventory balance of $43 million.
+An unrelated division 42 reported an inventory balance of $44 million.
+An unrelated division 43 reported an inventory balance of $45 million.
+An unrelated division 44 reported an inventory balance of $46 million.
+An unrelated division 45 reported an inventory balance of $47 million.
+An unrelated division 46 reported an inventory balance of $48 million.
+An unrelated division 47 reported an inventory balance of $49 million.
+An unrelated division 48 reported an inventory balance of $50 million.
+An unrelated division 49 reported an inventory balance of $51 million.
+An unrelated division 50 reported an inventory balance of $52 million.
+An unrelated division 51 reported an inventory balance of $53 million.
+An unrelated division 52 reported an inventory balance of $54 million.
+An unrelated division 53 reported an inventory balance of $55 million.
+An unrelated division 54 reported an inventory balance of $56 million.
+An unrelated division 55 reported an inventory balance of $57 million.
+An unrelated division 56 reported an inventory balance of $58 million.
+An unrelated division 57 reported an inventory balance of $59 million.
+An unrelated division 58 reported an inventory balance of $60 million.
+An unrelated division 59 reported an inventory balance of $61 million.
+An unrelated division 60 reported an inventory balance of $62 million.
+An unrelated division 61 reported an inventory balance of $63 million.
+An unrelated division 62 reported an inventory balance of $64 million.
+An unrelated division 63 reported an inventory balance of $65 million.
+An unrelated division 64 reported an inventory balance of $66 million.
+An unrelated division 65 reported an inventory balance of $67 million.
+An unrelated division 66 reported an inventory balance of $68 million.
+An unrelated division 67 reported an inventory balance of $69 million.
+An unrelated division 68 reported an inventory balance of $70 million.
+An unrelated division 69 reported an inventory balance of $71 million.
+An unrelated division 70 reported an inventory balance of $72 million.
+An unrelated division 71 reported an inventory balance of $73 million.
+An unrelated division 72 reported an inventory balance of $74 million.
+An unrelated division 73 reported an inventory balance of $75 million.
+An unrelated division 74 reported an inventory balance of $76 million.
+An unrelated division 75 reported an inventory balance of $77 million.
+An unrelated division 76 reported an inventory balance of $78 million.
+An unrelated division 77 reported an inventory balance of $79 million.
+An unrelated division 78 reported an inventory balance of $80 million.
+An unrelated division 79 reported an inventory balance of $81 million.
+An unrelated division 80 reported an inventory balance of $82 million.
+Atlas Corp.'s revenue in 2024 was $20 billion.",Atlas Corp.'s revenue in 2024 was $20 billion.
+no_evidence,empty_source_behavior,,Unsupported,0.0025204949967209352,0.003396060084924102,Unsupported,NOT_VERIFIED_NO_QUOTES,Atlas Corp.'s revenue in 2024 was $20 billion.,,

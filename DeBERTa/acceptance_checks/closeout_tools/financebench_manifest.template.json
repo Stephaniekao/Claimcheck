@@ -1,0 +1,5 @@
+{
+  "reserved_blind_ids": [],
+  "examples": [],
+  "instructions": "147 non-blind examples with unique example_id, answer, source, human_verified_source, gold_claims. Each claim needs n, text, label and human_verified_gold. Do not include the three reserved blind answers; only list their IDs in reserved_blind_ids."
+}

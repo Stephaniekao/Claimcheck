@@ -1,0 +1,8 @@
+{
+  "prediction_files_reread": false,
+  "statistics_recomputed": false,
+  "reason": "Use a generic shared random-ranking legend and annotate each subset's own base rate.",
+  "statistics_source_snapshot": "executed_statistics_source.py",
+  "plot_renderer_sha256": "437741ee719b1921f5794b3cdd929e40673582e2dec94628473059903997593c",
+  "plot_helper_sha256": "132755758f1d2ce6580340995523c34d5a552973ccf69f21cee51ca3cf36b239"
+}

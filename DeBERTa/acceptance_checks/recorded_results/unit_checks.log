@@ -1,0 +1,24 @@
+test_equivalent_number_is_not_a_verbatim_quote (test_acceptance.QuotationAudit.test_equivalent_number_is_not_a_verbatim_quote) ... ok
+test_exact_unicode_quote_and_offsets (test_acceptance.QuotationAudit.test_exact_unicode_quote_and_offsets) ... ok
+test_fabricated_quote_is_rejected (test_acceptance.QuotationAudit.test_fabricated_quote_is_rejected) ... ok
+test_missing_and_blank_quotes_do_not_pass (test_acceptance.QuotationAudit.test_missing_and_blank_quotes_do_not_pass) ... ok
+test_one_invalid_quote_fails_the_record (test_acceptance.QuotationAudit.test_one_invalid_quote_fails_the_record) ... ok
+test_whitespace_and_case_are_not_silently_normalized (test_acceptance.QuotationAudit.test_whitespace_and_case_are_not_silently_normalized) ... ok
+test_wrong_export_schema_is_rejected (test_acceptance.QuotationAudit.test_wrong_export_schema_is_rejected) ... ok
+test_empty_answer_has_no_invented_claims (test_acceptance.SplitterTrace.test_empty_answer_has_no_invented_claims) ... ok
+test_list_markers_and_windows_newlines (test_acceptance.SplitterTrace.test_list_markers_and_windows_newlines) ... ok
+test_offsets_and_financial_sentence_boundaries (test_acceptance.SplitterTrace.test_offsets_and_financial_sentence_boundaries) ... ok
+test_unicode_and_indented_source_are_preserved (test_acceptance.SplitterTrace.test_unicode_and_indented_source_are_preserved) ... ok
+test_company_and_country_abbreviations_do_not_split (test_splitter.Splitter.test_company_and_country_abbreviations_do_not_split) ... ok
+test_decimals_and_amounts_do_not_split (test_splitter.Splitter.test_decimals_and_amounts_do_not_split) ... ok
+test_empty_answer (test_splitter.Splitter.test_empty_answer) ... ok
+test_list_items_are_separate_claims_without_markers (test_splitter.Splitter.test_list_items_are_separate_claims_without_markers) ... ok
+test_lowercase_after_period_does_not_split (test_splitter.Splitter.test_lowercase_after_period_does_not_split) ... ok
+test_offsets_point_back_into_the_answer (test_splitter.Splitter.test_offsets_point_back_into_the_answer) ... ok
+test_one_claim_per_sentence (test_splitter.Splitter.test_one_claim_per_sentence) ... ok
+test_sentence_starting_with_a_number_or_dollar (test_splitter.Splitter.test_sentence_starting_with_a_number_or_dollar) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.001s
+
+OK

@@ -1,0 +1,20 @@
+{
+  "Baseline\\outputs\\support_score\\ragbench_finqa_test_scores.csv": "fe2bd8d43daeba46ea678356372446a00d0015a0a35072bfdefa525c8b611977",
+  "Baseline\\outputs\\support_score\\ragbench_finqa_validation_scores.csv": "b51c0696df5313c7e40443cb26bd599ef8d4411753d2cb3c24afcb2b0b357651",
+  "Baseline\\outputs\\support_score\\ragbench_tatqa_test_scores.csv": "fd36ab27ce782096009da4529dd80f414a14846468f5b7f5a3e58cba6ada5514",
+  "Baseline\\outputs\\support_score\\ragbench_tatqa_validation_scores.csv": "c46ec72dd0fd0324f9cc505e6515d3d234635a781c08067d637c7d39731b71ed",
+  "Classical\\outputs\\final_test\\ragbench_test_predictions.csv": "5d5e1fb16d33e28c33b5683c635c1fc99e74afe14217695e14378ee65d9657ec",
+  "Classical\\outputs\\predictions_full_best.csv": "99ce22e01441a0b05c7477b61f3ed8955f6f4cc9cb9a464dcb603c093ed0c5e1",
+  "DeBERTa\\outputs\\ragbench_finqa_test_scores_seed0.csv": "8808d5dc0d4c8b76128919fce941ba80aa3db8fc7616d2be07ca63796cb05d11",
+  "DeBERTa\\outputs\\ragbench_finqa_test_scores_seed1.csv": "896ca76bb5903dcf13157e5b9f55b0bea83cc723ed6056672484b87246c841a5",
+  "DeBERTa\\outputs\\ragbench_finqa_test_scores_seed2.csv": "e4cb9bef29718ead0760f036f8a6b94e7829aff33c6ee54aa4be6f2c66ee8928",
+  "DeBERTa\\outputs\\ragbench_finqa_validation_scores_seed0.csv": "34f93816a999cc3b1ef1dda581fc3f1e44037f86a25ca7d484b3c6b06ee2f6ca",
+  "DeBERTa\\outputs\\ragbench_finqa_validation_scores_seed1.csv": "e263b0da6eb00dc4683ae0f6b8508d10e3b0208880e7a6a39ede309fb8aa3b9b",
+  "DeBERTa\\outputs\\ragbench_finqa_validation_scores_seed2.csv": "1b2a5f1ab9b03885016f4917b6ef92bc120347d67aceee700686639be3c6be92",
+  "DeBERTa\\outputs\\ragbench_tatqa_test_scores_seed0.csv": "a536fb9e664894327d3645cb3f7c61a976560283ef9b7a556ed6180a42b80cd5",
+  "DeBERTa\\outputs\\ragbench_tatqa_test_scores_seed1.csv": "ad7cfcbdb04a8f5c60130ae62463a7e6d8e0b669ce805e49c6fc97a74320990b",
+  "DeBERTa\\outputs\\ragbench_tatqa_test_scores_seed2.csv": "a63749656a45fa89e5ff80d9c1ff1bcd82dbd8fc4ede6a4270f44a10d472dd5f",
+  "DeBERTa\\outputs\\ragbench_tatqa_validation_scores_seed0.csv": "90dc71422422a1aa6147b7d1191585df24b6599be72f71da7095ad9874c0087b",
+  "DeBERTa\\outputs\\ragbench_tatqa_validation_scores_seed1.csv": "6acca06a5e8d7f404efa9d19d551fdafd9cc3b647bb685b0c77e21043eecec9c",
+  "DeBERTa\\outputs\\ragbench_tatqa_validation_scores_seed2.csv": "680e48e4192bce6b58cb5dca8e7a90baa61e4341cf8644b78801fa7e1621eb9c"
+}

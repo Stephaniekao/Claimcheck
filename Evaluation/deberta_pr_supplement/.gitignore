@@ -1,0 +1,4 @@
+.plot_deps/
+.mpl_cache/
+results/
+pip-*/
