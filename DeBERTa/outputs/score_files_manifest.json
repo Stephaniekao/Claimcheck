@@ -5,7 +5,6 @@
   "source_local_commit": "53ecda0ee18f6d7102cc0c9441e2cb361b6a6c05",
   "publication_base_commit": "d02da024ff9577dc5aa3d3838369b6faaae8e969",
   "files_preserved_byte_for_byte": true,
-  "label_policy": "Original saved label values retained, including the known sentence-key matching issue. See README.md.",
   "model_inference_rerun": false,
   "threshold_selection_performed": false,
   "files": [
