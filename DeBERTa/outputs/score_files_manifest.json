@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "packaged_on": "2026-12-05",
+  "prediction_source": "Original frozen three-seed DeBERTa release; not the postrelease corrected-label seed0 model",
+  "source_local_commit": "53ecda0ee18f6d7102cc0c9441e2cb361b6a6c05",
+  "publication_base_commit": "d02da024ff9577dc5aa3d3838369b6faaae8e969",
+  "files_preserved_byte_for_byte": true,
+  "label_policy": "Original saved label values retained, including the known sentence-key matching issue. See README.md.",
+  "model_inference_rerun": false,
+  "threshold_selection_performed": false,
+  "files": [
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_validation_scores_seed0.csv",
+      "bytes": 20434393,
+      "sha256": "34f93816a999cc3b1ef1dda581fc3f1e44037f86a25ca7d484b3c6b06ee2f6ca"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_validation_scores_seed1.csv",
+      "bytes": 21048562,
+      "sha256": "e263b0da6eb00dc4683ae0f6b8508d10e3b0208880e7a6a39ede309fb8aa3b9b"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_validation_scores_seed2.csv",
+      "bytes": 20714961,
+      "sha256": "1b2a5f1ab9b03885016f4917b6ef92bc120347d67aceee700686639be3c6be92"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_test_scores_seed0.csv",
+      "bytes": 27242153,
+      "sha256": "8808d5dc0d4c8b76128919fce941ba80aa3db8fc7616d2be07ca63796cb05d11"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_test_scores_seed1.csv",
+      "bytes": 28129859,
+      "sha256": "896ca76bb5903dcf13157e5b9f55b0bea83cc723ed6056672484b87246c841a5"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_finqa_test_scores_seed2.csv",
+      "bytes": 27369784,
+      "sha256": "e4cb9bef29718ead0760f036f8a6b94e7829aff33c6ee54aa4be6f2c66ee8928"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed0.csv",
+      "bytes": 18236824,
+      "sha256": "90dc71422422a1aa6147b7d1191585df24b6599be72f71da7095ad9874c0087b"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed1.csv",
+      "bytes": 18174807,
+      "sha256": "6acca06a5e8d7f404efa9d19d551fdafd9cc3b647bb685b0c77e21043eecec9c"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed2.csv",
+      "bytes": 18224718,
+      "sha256": "680e48e4192bce6b58cb5dca8e7a90baa61e4341cf8644b78801fa7e1621eb9c"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_test_scores_seed0.csv",
+      "bytes": 18210227,
+      "sha256": "a536fb9e664894327d3645cb3f7c61a976560283ef9b7a556ed6180a42b80cd5"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_test_scores_seed1.csv",
+      "bytes": 18096237,
+      "sha256": "ad7cfcbdb04a8f5c60130ae62463a7e6d8e0b669ce805e49c6fc97a74320990b"
+    },
+    {
+      "path": "DeBERTa/outputs/ragbench_tatqa_test_scores_seed2.csv",
+      "bytes": 18254341,
+      "sha256": "a63749656a45fa89e5ff80d9c1ff1bcd82dbd8fc4ede6a4270f44a10d472dd5f"
+    }
+  ]
+}
