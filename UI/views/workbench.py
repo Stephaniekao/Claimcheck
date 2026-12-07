@@ -23,7 +23,6 @@ ss.setdefault("reviewed", set())
 # --------------------------------------------------------------------------- sidebar
 with st.sidebar:
     st.markdown("### :material/rule: Review workbench")
-    st.caption("For the team and the user test: datasets, verifiers, review modes and reference labels.")
 
     source = st.radio("Answer to check", ["Inserted Error Set v2", "RAGBench (validation)", "Paste your own"])
     ex: E.Example | None = None
@@ -51,8 +50,8 @@ with st.sidebar:
     st.divider()
     ok, why = E.deberta_status()
     verifier = st.radio("Verifier", ["Rule-based baseline", "DeBERTa-v3-large (release candidate)"],
-                        captions=["Runs on a CPU. Explains each label with a named rule.",
-                                  why if not ok else f"Calibrated probability · {why}"])
+                        captions=["Named rules, runs on a CPU", "not loaded" if not ok else f"seed {E.DEBERTA_SEED}"],
+                        help=None if ok else f"DeBERTa: {why}")
     if verifier.startswith("DeBERTa") and not ok:
         st.warning(f"DeBERTa is not available here: {why}. Using the baseline.")
         verifier = "Rule-based baseline"
@@ -113,10 +112,6 @@ with tab_check:
                f'{" · " + esc(ex.id) if not ex.id.startswith("custom") else ""}</div>')
     if ex.question:
         st.markdown(f"### {md(ex.question)}")
-    if labels:
-        html_block('<div class="cc-note"><b>Supported</b> means <i>supported by the cited source</i>, not verified as '
-                   'true. Check the evidence and make the final call yourself.</div>')
-    st.write("")
 
     # ---- which claim is selected
     sel_key, filt_key = f"sel-{rid}", f"filter-{rid}"
@@ -193,19 +188,18 @@ with tab_check:
                 note = f" · {esc(ex.note)}" if ex.context == "inserted" and ex.note else ""
                 ref = (f'<span class="cc-ref">reference: {esc(c.reference)}{note}</span>' if c.reference
                        else '<span class="cc-ref">reference: none (split differs from the dataset)</span>')
-            html_block(badge(c.label) + ref + meter(c.score, res.thresholds, c.label))
-            band = ("Ticks at ⅓ and ⅔: below is Unsupported, between is Uncertain, above is Supported."
-                    if len(res.thresholds) == 2 else f"Tick at the threshold {res.thresholds[0]:.2f}.")
-            st.caption(f"{res.score_name}. {band}")
-            st.markdown(f"**In plain words.** {md(E.plain_reason(c))}")
-            st.markdown(f"**Details.** {md(c.explanation)}")
-            if c.rule:
-                st.caption(f"Rule: {E.RULE_TEXT.get(c.rule, c.rule)} · `{c.rule}`")
+            html_block(badge(c.label) + ref + meter(c.score, res.thresholds, c.label)
+                       + f'<div class="cc-why cc-why-{c.label}" style="margin-top:.6rem">{esc(E.plain_reason(c))}</div>')
+            with st.expander("Technical reason", icon=":material/code:"):
+                band = ("Ticks at ⅓ and ⅔ split Unsupported / Uncertain / Supported."
+                        if len(res.thresholds) == 2 else f"Tick: threshold {res.thresholds[0]:.2f}.")
+                st.markdown(md(c.explanation))
+                st.caption(f"{res.score_name}. {band}"
+                           + (f"  \nRule: {E.RULE_TEXT.get(c.rule, c.rule)} · `{c.rule}`" if c.rule else ""))
 
             if not use_deberta:
                 with st.expander("What if the claim said something else?", icon=":material/science:"):
-                    st.caption("Edit the claim and the baseline re-checks it against the same passage, instantly. "
-                               "Try changing the number, the year, or *total* to *segment*.")
+                    st.caption("Edit it and the baseline re-checks instantly. Try *total* → *segment*.")
                     edited = st.text_input("Edited claim", value=c.text, key=f"wi-{rid}-{c.index}",
                                            label_visibility="collapsed")
                     if edited.strip() and edited.strip() != c.text:
@@ -255,9 +249,8 @@ with tab_check:
                 html_block(passage_html(res.lines, hl, None, query))
         else:
             html_block(passage_html(res.lines, hl, only))
-        if labels:
-            st.caption("Dark: the line that decided the label. Light: other lines the verifier compared."
-                       if c.evidence else "No passage line matched this claim, so nothing is highlighted.")
+        if labels and not c.evidence:
+            st.caption("No passage line matched this claim.")
 
 # --------------------------------------------------------------------------- feedback log
 with tab_log:
