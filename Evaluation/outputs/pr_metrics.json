@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T00:04:19Z",
+  "generated_at_utc": "2026-12-06T02:30:24Z",
   "target_recall": 0.8,
   "bootstrap": {
     "draws": 2000,
@@ -69,22 +69,91 @@
       "DeBERTa": {
         "seeds": {
           "0": {
-            "auprc": 0.10826057667264817,
+            "n_claims": 12836,
+            "n_answers": 2294,
+            "n_unsupported": 222,
             "base_rate": 0.017295107510127767,
+            "auprc": 0.10826057667264817,
+            "auprc_ci95": [
+              0.07607556302831599,
+              0.15649393264265868
+            ],
+            "auprc_lift": 6.259607036802305,
             "auroc": 0.8133657083435107,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.021407902240753174,
+            "validation_recall_at_threshold": 0.8066666666666666,
+            "test_flagged": 3732,
+            "test_true_flags": 169,
+            "test_precision": 0.04528403001071812,
+            "test_precision_ci95": [
+              0.035992898619101155,
+              0.05495153082645109
+            ],
+            "test_recall": 0.7612612612612613,
+            "test_recall_ci95": [
+              0.6883670917729433,
+              0.8301035887656033
+            ],
+            "flags_per_error_caught": 22.08284023668639,
+            "test_tuned_precision_at_recall_0.80": 0.038115631691648826
           },
           "1": {
-            "auprc": 0.10827604388575299,
+            "n_claims": 12836,
+            "n_answers": 2294,
+            "n_unsupported": 222,
             "base_rate": 0.017295107510127767,
+            "auprc": 0.10827604388575299,
+            "auprc_ci95": [
+              0.07390947713170332,
+              0.1587653459114717
+            ],
+            "auprc_lift": 6.260501348277141,
             "auroc": 0.8158311514304855,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.015301644802093617,
+            "validation_recall_at_threshold": 0.8,
+            "test_flagged": 5136,
+            "test_true_flags": 191,
+            "test_precision": 0.03718847352024922,
+            "test_precision_ci95": [
+              0.030183966758866636,
+              0.044651134356745
+            ],
+            "test_recall": 0.8603603603603603,
+            "test_recall_ci95": [
+              0.800719557195572,
+              0.9194354473790753
+            ],
+            "flags_per_error_caught": 26.89005235602094,
+            "test_tuned_precision_at_recall_0.80": 0.045664443304258596
           },
           "2": {
-            "auprc": 0.09848430459861479,
+            "n_claims": 12836,
+            "n_answers": 2294,
+            "n_unsupported": 222,
             "base_rate": 0.017295107510127767,
+            "auprc": 0.09848430459861479,
+            "auprc_ci95": [
+              0.06590136415749825,
+              0.15205662206324583
+            ],
+            "auprc_lift": 5.69434474697216,
             "auroc": 0.8025802875969358,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.015875399112701416,
+            "validation_recall_at_threshold": 0.8,
+            "test_flagged": 3791,
+            "test_true_flags": 163,
+            "test_precision": 0.04299657082563967,
+            "test_precision_ci95": [
+              0.034762995431105614,
+              0.052272308859256836
+            ],
+            "test_recall": 0.7342342342342343,
+            "test_recall_ci95": [
+              0.6577463768115942,
+              0.8116168478260869
+            ],
+            "flags_per_error_caught": 23.257668711656443,
+            "test_tuned_precision_at_recall_0.80": 0.03760033798056612
           }
         },
         "summary": {
@@ -104,8 +173,8 @@
         "base_rate": 0.012001959503592423,
         "auprc": 0.01135573167514392,
         "auprc_ci95": [
-          0.008565232560007987,
-          0.015591064015113171
+          0.008532116473223092,
+          0.015603891231899926
         ],
         "auprc_lift": 0.9461564731779779,
         "auroc": 0.46286386631340415,
@@ -115,13 +184,13 @@
         "test_true_flags": 113,
         "test_precision": 0.011415294474189312,
         "test_precision_ci95": [
-          0.008368897784766295,
-          0.01456872099929014
+          0.008578173848435842,
+          0.014679868232577341
         ],
         "test_recall": 0.7687074829931972,
         "test_recall_ci95": [
-          0.6857097933513028,
-          0.845097508125677
+          0.6865640020237794,
+          0.8503401360544217
         ],
         "flags_per_error_caught": 87.60176991150442,
         "test_tuned_precision_at_recall_0.80": 0.012001959503592423
@@ -133,8 +202,8 @@
         "base_rate": 0.012001959503592423,
         "auprc": 0.018287009980872623,
         "auprc_ci95": [
-          0.013078797314497277,
-          0.027873566129485616
+          0.012933495546882433,
+          0.02708571569045211
         ],
         "auprc_lift": 1.5236686955491694,
         "auroc": 0.5892426386305286,
@@ -144,12 +213,12 @@
         "test_true_flags": 143,
         "test_precision": 0.012837777179280007,
         "test_precision_ci95": [
-          0.009876408892135754,
-          0.01605537651767621
+          0.009645700646066194,
+          0.016134540801263374
         ],
         "test_recall": 0.9727891156462585,
         "test_recall_ci95": [
-          0.9390103189493433,
+          0.9385453373442201,
           1.0
         ],
         "flags_per_error_caught": 77.8951048951049,
@@ -158,22 +227,91 @@
       "DeBERTa": {
         "seeds": {
           "0": {
-            "auprc": 0.07363379187823675,
+            "n_claims": 12248,
+            "n_answers": 3338,
+            "n_unsupported": 147,
             "base_rate": 0.012001959503592423,
+            "auprc": 0.07363379187823675,
+            "auprc_ci95": [
+              0.04683118780639783,
+              0.11871279259084243
+            ],
+            "auprc_lift": 6.135147502888733,
             "auroc": 0.7872326849920201,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.021342933177947998,
+            "validation_recall_at_threshold": 0.8015873015873016,
+            "test_flagged": 3904,
+            "test_true_flags": 105,
+            "test_precision": 0.026895491803278687,
+            "test_precision_ci95": [
+              0.019959162135499118,
+              0.03446448538445748
+            ],
+            "test_recall": 0.7142857142857143,
+            "test_recall_ci95": [
+              0.615359477124183,
+              0.8112215909090907
+            ],
+            "flags_per_error_caught": 37.180952380952384,
+            "test_tuned_precision_at_recall_0.80": 0.02264006139677667
           },
           "1": {
-            "auprc": 0.06556806199036885,
+            "n_claims": 12248,
+            "n_answers": 3338,
+            "n_unsupported": 147,
             "base_rate": 0.012001959503592423,
+            "auprc": 0.06556806199036885,
+            "auprc_ci95": [
+              0.043006577186805665,
+              0.10600183275796651
+            ],
+            "auprc_lift": 5.463113083388012,
             "auroc": 0.7928068012594676,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.020194828510284424,
+            "validation_recall_at_threshold": 0.8095238095238095,
+            "test_flagged": 4712,
+            "test_true_flags": 121,
+            "test_precision": 0.02567911714770798,
+            "test_precision_ci95": [
+              0.019564668423364077,
+              0.03244695627864388
+            ],
+            "test_recall": 0.8231292517006803,
+            "test_recall_ci95": [
+              0.7407348804500703,
+              0.9069875107665805
+            ],
+            "flags_per_error_caught": 38.94214876033058,
+            "test_tuned_precision_at_recall_0.80": 0.026775584297708193
           },
           "2": {
-            "auprc": 0.0781669214229659,
+            "n_claims": 12248,
+            "n_answers": 3338,
+            "n_unsupported": 147,
             "base_rate": 0.012001959503592423,
+            "auprc": 0.0781669214229659,
+            "auprc_ci95": [
+              0.04905363181982061,
+              0.1199746009315336
+            ],
+            "auprc_lift": 6.512846623050928,
             "auroc": 0.7823885359449126,
-            "source": "DeBERTa/results/ragbench_metrics_test.json"
+            "validation_threshold": 0.01730579137802124,
+            "validation_recall_at_threshold": 0.8015873015873016,
+            "test_flagged": 4164,
+            "test_true_flags": 105,
+            "test_precision": 0.02521613832853026,
+            "test_precision_ci95": [
+              0.019229501318628626,
+              0.03193529389639913
+            ],
+            "test_recall": 0.7142857142857143,
+            "test_recall_ci95": [
+              0.6204333364131941,
+              0.8103513584117031
+            ],
+            "flags_per_error_caught": 39.65714285714286,
+            "test_tuned_precision_at_recall_0.80": 0.023054755043227664
           }
         },
         "summary": {
@@ -187,24 +325,34 @@
     }
   },
   "notes": [
-    "DeBERTa's per-claim score files (`DeBERTa/outputs/ragbench_*_scores_seed*.csv`) are not in git, so its AUPRC comes from the saved test metrics and its precision at fixed recall and PR curve are not shown yet. Copy those files into `DeBERTa/outputs/` and rerun this script to fill them in.",
     "Classical's three seeds give the same model (std 0.000), so seed 42 is reported.",
     "The baseline's support score has few distinct values, so its PR curve moves in large steps and the validation threshold can overshoot recall 0.80 on test.",
     "The decision rule from the Week 7 card is unchanged. These metrics were added after the professor's feedback because errors are rare (1-2%), where AUROC alone hides the false-alarm cost."
   ],
   "provenance": {
     "git": {
-      "commit": "3e0a78e5d7796d61c3854fe46567262c371e8a4d",
-      "uncommitted_changes": true
+      "commit": "c31798cf88af1d8b8076bd8e1621650f34600a5f",
+      "uncommitted_changes": false
     },
     "input_sha256": {
       "Baseline/outputs/support_score/ragbench_finqa_validation_scores.csv": "b51c0696df5313c7e40443cb26bd599ef8d4411753d2cb3c24afcb2b0b357651",
       "Baseline/outputs/support_score/ragbench_finqa_test_scores.csv": "fe2bd8d43daeba46ea678356372446a00d0015a0a35072bfdefa525c8b611977",
       "Classical/outputs/predictions_full_best.csv": "99ce22e01441a0b05c7477b61f3ed8955f6f4cc9cb9a464dcb603c093ed0c5e1",
       "Classical/outputs/final_test/ragbench_test_predictions.csv": "5d5e1fb16d33e28c33b5683c635c1fc99e74afe14217695e14378ee65d9657ec",
+      "DeBERTa/outputs/ragbench_finqa_validation_scores_seed0.csv": "34f93816a999cc3b1ef1dda581fc3f1e44037f86a25ca7d484b3c6b06ee2f6ca",
+      "DeBERTa/outputs/ragbench_finqa_test_scores_seed0.csv": "8808d5dc0d4c8b76128919fce941ba80aa3db8fc7616d2be07ca63796cb05d11",
+      "DeBERTa/outputs/ragbench_finqa_validation_scores_seed1.csv": "e263b0da6eb00dc4683ae0f6b8508d10e3b0208880e7a6a39ede309fb8aa3b9b",
+      "DeBERTa/outputs/ragbench_finqa_test_scores_seed1.csv": "896ca76bb5903dcf13157e5b9f55b0bea83cc723ed6056672484b87246c841a5",
+      "DeBERTa/outputs/ragbench_finqa_validation_scores_seed2.csv": "1b2a5f1ab9b03885016f4917b6ef92bc120347d67aceee700686639be3c6be92",
+      "DeBERTa/outputs/ragbench_finqa_test_scores_seed2.csv": "e4cb9bef29718ead0760f036f8a6b94e7829aff33c6ee54aa4be6f2c66ee8928",
       "Baseline/outputs/support_score/ragbench_tatqa_validation_scores.csv": "c46ec72dd0fd0324f9cc505e6515d3d234635a781c08067d637c7d39731b71ed",
       "Baseline/outputs/support_score/ragbench_tatqa_test_scores.csv": "fd36ab27ce782096009da4529dd80f414a14846468f5b7f5a3e58cba6ada5514",
-      "DeBERTa/results/ragbench_metrics_test.json": "978f71a75fa989bbda6963aee01255309d26d0fc6626902077d1619f2f2814bd"
+      "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed0.csv": "90dc71422422a1aa6147b7d1191585df24b6599be72f71da7095ad9874c0087b",
+      "DeBERTa/outputs/ragbench_tatqa_test_scores_seed0.csv": "a536fb9e664894327d3645cb3f7c61a976560283ef9b7a556ed6180a42b80cd5",
+      "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed1.csv": "6acca06a5e8d7f404efa9d19d551fdafd9cc3b647bb685b0c77e21043eecec9c",
+      "DeBERTa/outputs/ragbench_tatqa_test_scores_seed1.csv": "ad7cfcbdb04a8f5c60130ae62463a7e6d8e0b669ce805e49c6fc97a74320990b",
+      "DeBERTa/outputs/ragbench_tatqa_validation_scores_seed2.csv": "680e48e4192bce6b58cb5dca8e7a90baa61e4341cf8644b78801fa7e1621eb9c",
+      "DeBERTa/outputs/ragbench_tatqa_test_scores_seed2.csv": "a63749656a45fa89e5ff80d9c1ff1bcd82dbd8fc4ede6a4270f44a10d472dd5f"
     },
     "python": "3.14.0",
     "numpy": "2.3.5",
