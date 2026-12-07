@@ -58,7 +58,7 @@ CSS = """
 /* stakeholder view */
 .cc-brand { display: flex; align-items: center; gap: 10px; }
 .cc-brand b { display: block; font-family: Poppins, sans-serif; font-size: 1.25rem; color: var(--cc-navy); line-height: 1.1; }
-.cc-brand small { color: var(--cc-muted); font-size: .8rem; }
+.cc-brand small { color: var(--cc-muted); font-size: .8rem; white-space: nowrap; }
 .cc-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--cc-teal);
            color: #FFF; font-weight: 800; font-size: 1.1rem; }
 .cc-tiles { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 12px; margin: 1rem 0 .9rem; }
@@ -98,6 +98,18 @@ CSS = """
 .cc-why-Supported { background: var(--cc-sup-bg); color: #145C3C; }
 .cc-why-Unsupported { background: var(--cc-uns-bg); color: #7F2318; }
 .cc-why-Uncertain { background: var(--cc-unc-bg); color: #7A4F10; }
+
+/* chat page */
+.cc-cite { display: inline-grid; place-items: center; min-width: 17px; height: 17px; margin-left: 3px; padding: 0 4px;
+           border-radius: 5px; background: var(--cc-navy); color: #FFF; font-size: .66rem; font-weight: 700;
+           vertical-align: super; }
+.cc-check { display: inline-block; margin: .45rem 0 .2rem; padding: 3px 11px; border-radius: 999px; font-size: .84rem;
+            font-weight: 600; }
+.cc-check-ok { background: var(--cc-sup-bg); color: #145C3C; } .cc-check-warn { background: var(--cc-uns-bg); color: #7F2318; }
+.cc-welcome { text-align: center; margin: 2.5rem 0 1.2rem; }
+.cc-welcome h2 { font-family: Poppins, sans-serif; font-weight: 700; color: var(--cc-navy); margin-bottom: .3rem; }
+.cc-welcome p { color: var(--cc-muted); max-width: 560px; margin: 0 auto; }
+[data-testid="stChatMessage"] { background: transparent; }
 </style>
 """
 

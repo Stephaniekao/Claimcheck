@@ -182,6 +182,32 @@ class AcceptanceHandoff(unittest.TestCase):
             self.assertEqual(result["status"], "PASS", result)
 
 
+class Chat(unittest.TestCase):
+    """The offline answerer on the Ask page: quote the best-matching lines, then check them."""
+
+    def setUp(self):
+        self.lines = E.demo_examples()[0].passage
+
+    def test_answers_quote_the_matching_line_and_are_checked(self):
+        for q, line in [("What were total revenues in fiscal 2024?", 3), ("How much revenue came from Snacks?", 2),
+                        ("What was Meals & Beverages segment revenue?", 1)]:
+            ex, res, picked = E.ask(q, self.lines, "Campbell", E.verify_baseline)
+            self.assertEqual(picked, [line], q)
+            self.assertEqual([c.label for c in res.claims], [E.SUPPORTED], q)
+            self.assertEqual(res.claims[0].evidence[0], line, q)  # the citation points at the quoted line
+
+    def test_no_match_gives_no_answer(self):
+        ex, res, picked = E.ask("Who is the CEO?", self.lines, "Campbell", E.verify_baseline)
+        self.assertEqual(picked, [])
+        self.assertIsNone(res)
+
+    def test_table_rows_become_readable_lines(self):
+        rows = '[["", "2004", "2003"], ["other intangible assets net", "$ 985303", "$ 1019749"]]'
+        self.assertEqual(E.readable_lines(["Intro .", rows]),
+                         ["Intro .", "other intangible assets net: 2004 $ 985303; 2003 $ 1019749."])
+        self.assertEqual(E.readable_lines(["[[not json"]), ["[[not json"])
+
+
 @unittest.skipUnless(E.ragbench_available(), "RAGBench not downloaded")
 class RagbenchIds(unittest.TestCase):
     def test_ids_are_unique(self):

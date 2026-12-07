@@ -2,11 +2,12 @@
 
 UI & Evaluation row of the workplan (owner: Sharon). This is the Week 10 MVP from Section 4.5: it takes an existing AI answer and its cited passage, splits the answer into claims, checks each claim, and shows the label, the reason and the highlighted evidence. The person reading the answer makes the final call and can leave feedback.
 
-The app has two pages, switched from the top bar:
+The app has three pages, switched from the top bar:
 
 | Page | For | What it shows |
 |---|---|---|
-| **Check an answer** (`views/assistant.py`) | Stakeholders: financial analysts and individual investors (proposal Section 4.4, Appendix A) | Plain language, with no dataset or model choices. It shows an answer-level verdict, each statement with "Backed / Not backed / Can't tell from the source" and a one-line reason, the quoted evidence, the full source on demand, a "Something wrong?" form, and a downloadable record of the check. Statements that need attention come first. A **Show technical details** switch adds the rule, score and verifier for analysts. |
+| **Ask** (`views/chat.py`, the start page) | Anyone with a question about a filing | A chat. Pick a document (the Campbell 10-K excerpt, a RAGBench filing excerpt, or your own uploaded or pasted text) and ask a question. The answer quotes the best-matching lines of the document with numbered citations, and ClaimCheck checks every statement against the document. It runs offline: no language model is called, so answers are quoted text, not written prose. Thumbs up or down is saved to the feedback log. |
+| **Check an answer** (`views/assistant.py`) | Stakeholders: financial analysts and individual investors (proposal Section 4.4, Appendix A) | For an answer written by another AI assistant. Pick an example or choose **Ask your own** and enter the question, the AI's answer and its source. Tiles count the statements; the answer is a list of clickable statements, and the selected one shows its status, a one-line reason, the source with the deciding line highlighted, and Agree / Disagree / Need more feedback. **Record** downloads a record of the check; **Options** turns on technical details. |
 | **Review workbench** (`views/workbench.py`) | The team, demos and the user test | Dataset pickers, the verifier choice, the review modes, reference labels, the score meter, what-if editing and the feedback log (details below). |
 
 ## Run
@@ -92,6 +93,7 @@ Per Section 7 these come later: retrieval over full filings, the Answer LLM, mul
 | File | What it does |
 |---|---|
 | `app.py` | Entry point: the two-page navigation. |
+| `views/chat.py` | Ask page (chat). Drawing only; the answerer is `engine.ask`. |
 | `views/assistant.py` | Stakeholder page. Drawing only. |
 | `views/workbench.py` | Review workbench page. Drawing only. |
 | `claimcheck_ui/engine.py` | Loads examples, splits, verifies, finds the evidence, writes the plain-language reasons and the check record, and saves feedback. No Streamlit, so it can be tested. |

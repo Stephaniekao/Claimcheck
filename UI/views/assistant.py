@@ -36,13 +36,19 @@ def cap(text: str) -> str:
 
 
 def paste_form() -> None:
+    """Your own question, the AI's answer to it, and the source the answer cites. ClaimCheck does
+    not write answers itself: it checks an answer you got from an AI assistant."""
     with st.form("s-paste", border=False):
-        q = st.text_input("Question (optional)", placeholder="What was Campbell's total revenue in fiscal 2024?")
-        a = st.text_area("AI answer", height=100, placeholder="Campbell's total revenue for fiscal 2024 was $5.26 billion.")
-        p = st.text_area("Source it cites", height=130,
-                         placeholder="Meals & Beverages segment revenue for fiscal 2024: $5,258 million.\n"
-                                     "Total revenues for fiscal 2024: $9,636 million.")
-        if st.form_submit_button("Check this answer", type="primary", icon=":material/verified_user:", width="stretch"):
+        q = st.text_input("Your question", placeholder="e.g. What was Campbell's total revenue in fiscal 2024?")
+        cols = st.columns(2)
+        a = cols[0].text_area("The AI's answer", height=130,
+                              placeholder="Paste what the AI assistant answered, e.g.\n"
+                                          "Campbell's total revenue for fiscal 2024 was $5.26 billion.")
+        p = cols[1].text_area("The source it cites", height=130,
+                              placeholder="Paste the filing text the answer relies on, e.g.\n"
+                                          "Meals & Beverages segment revenue for fiscal 2024: $5,258 million.\n"
+                                          "Total revenues for fiscal 2024: $9,636 million.")
+        if st.form_submit_button("Check this answer", type="primary", icon=":material/verified_user:"):
             missing = E.missing_input(a, p)
             if missing:
                 st.warning(missing)
@@ -53,10 +59,10 @@ def paste_form() -> None:
 
 # --------------------------------------------------------------------------- top bar
 ok, off_reason = E.deberta_status()
-bar = st.columns([2.4, 1.55, 2.85, 1.0, 1.2], vertical_alignment="center")
+bar = st.columns([2.3, 2.0, 2.6, 1.0, 1.2], vertical_alignment="center")
 bar[0].html('<div class="cc-brand"><span class="cc-logo">✓</span><div><b>ClaimCheck</b>'
             '<small>Check AI answers against their source</small></div></div>')
-how = bar[1].segmented_control("Answer", ["Example", "Paste"], default="Example",
+how = bar[1].segmented_control("Answer", ["Example", "Ask your own"], default="Example",
                                label_visibility="collapsed", key="s-how") or "Example"
 ex: E.Example | None = None
 if how == "Example":
@@ -66,21 +72,17 @@ if how == "Example":
     ex = by_id[pick]
 else:
     ex = ss.get("s_custom")
-    if ex is not None:
-        with bar[2].popover("Check another answer", icon=":material/content_paste:", width="stretch"):
-            paste_form()
 with bar[4].popover("Options", icon=":material/tune:", width="stretch"):
     technical = st.toggle("Technical details", help="The verifier, score and rule behind each result.")
     st.caption(f"Checker: {'DeBERTa-v3-large, seed ' + E.DEBERTA_SEED if ok else 'rule-based baseline'}"
                + ("" if ok else f"  \n:orange[DeBERTa is not loaded: {off_reason}]"))
 
-if ex is None:
+if how != "Example":
     st.write("")
-    _, mid, _ = st.columns([1, 2.2, 1])
-    with mid, st.container(border=True, key="card-s-input"):
-        st.markdown("#### Paste an AI answer and its source")
+    with st.container(border=True, key="card-s-input"):
         paste_form()
-    st.stop()
+    if ex is None:
+        st.stop()
 
 key = ("s", ex.id, ok, ex.answer, tuple(ex.passage))
 if ss.get("s_key") != key:

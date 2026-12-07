@@ -18,7 +18,9 @@ labels are only shown when the user asks for them.
 from __future__ import annotations
 
 import json
+import math
 import os
+import re
 import sys
 import time
 import uuid
@@ -128,17 +130,100 @@ def missing_input(answer: str, passage: str) -> str:
     return ""
 
 
-def custom_example(answer: str, passage: str, question: str = "") -> Example:
+def source_lines(text: str) -> list[str]:
+    """Pasted or uploaded text as lines; long paragraphs become sentences, so evidence is
+    highlighted sentence by sentence."""
     lines = []
-    for line in passage.split("\n"):
+    for line in text.split("\n"):
         if not line.strip():
             continue
-        if len(line) > 300:  # long paragraphs become sentences, so evidence is highlighted sentence by sentence
+        if len(line) > 300:
             lines.extend(c.text for c in split(line))
         else:
             lines.append(line.strip())
+    return lines
+
+
+def custom_example(answer: str, passage: str, question: str = "") -> Example:
+    lines = source_lines(passage)
     return Example(id=f"custom-{uuid.uuid4().hex[:8]}", source="Pasted by the user", context="custom",
                    answer=answer, passage=lines, question=question, source_text=passage)
+
+
+# --------------------------------------------------------------------------- chat (offline answerer)
+# The chat page answers a question by quoting the document lines that best match it (no
+# language model, no network), then ClaimCheck checks every quoted statement. Because the
+# answer is copied from the source it is normally Backed; the point is the citation trail.
+STOPWORDS = set("""a an and are as at be by did do does for from had has have how in is it its of on or
+than that the their this to was were what when where which who why with much many""".split())
+
+
+def _terms(text: str) -> list[str]:
+    out = []
+    for w in re.findall(r"[a-z]+|\d[\d,.]*\d|\d", text.lower()):
+        w = w.replace(",", "")
+        if w in STOPWORDS:
+            continue
+        if w.isalpha() and len(w) > 3 and w.endswith("s"):  # revenues -> revenue, segments -> segment
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+def readable_lines(lines: list[str]) -> list[str]:
+    """Tables stored as JSON rows (RAGBench FinQA) become one readable line per row, e.g.
+    'other intangible assets net: 2004 $ 985303; 2003 $ 1019749.' Other lines are unchanged."""
+    out = []
+    for line in lines:
+        rows = None
+        if line.lstrip().startswith("[["):
+            try:
+                rows = json.loads(line)
+            except ValueError:
+                rows = None
+        if not (isinstance(rows, list) and rows and all(isinstance(r, list) for r in rows)):
+            out.append(line)
+            continue
+        head = [str(h).strip() for h in rows[0]]
+        for row in rows[1:]:
+            cells = [str(v).strip() for v in row]
+            if not cells or not any(cells[1:]):
+                continue
+            vals = "; ".join(f"{h} {v}".strip() for h, v in zip(head[1:], cells[1:]) if v)
+            out.append(f"{cells[0]}: {vals}." if cells[0] else f"{vals}.")
+    return out
+
+
+def answer_from_source(question: str, lines: list[str], k: int = 3) -> list[int]:
+    """Indexes of up to k document lines that best match the question (IDF-weighted term
+    overlap), in document order. Empty when nothing matches."""
+    q = set(_terms(question))
+    if not q or not lines:
+        return []
+    docs = [set(_terms(ln)) for ln in lines]
+    n = len(docs)
+    idf = {w: math.log((n + 1) / (sum(w in d for d in docs) + 0.5)) for w in q}
+    scores = [sum(idf[w] for w in q & d) + (0.3 if re.search(r"\d", ln) else 0) * bool(q & d)
+              for d, ln in zip(docs, lines)]
+    best = max(scores)
+    if best <= 0:
+        return []
+    top = sorted(range(n), key=lambda i: -scores[i])[:k]
+    return sorted(i for i in top if scores[i] >= 0.6 * best)
+
+
+def _sentence(line: str) -> str:
+    line = line.strip()
+    return line if line[-1:] in ".!?" else line + "."
+
+
+def ask(question: str, lines: list[str], source: str, verify) -> tuple[Example, Result | None, list[int]]:
+    """Answer from the document, then check the answer with `verify` (baseline or DeBERTa)."""
+    picked = answer_from_source(question, lines)
+    ex = Example(id=f"chat-{uuid.uuid4().hex[:8]}", source=source, context="custom",
+                 answer=" ".join(_sentence(lines[i]) for i in picked), passage=list(lines), question=question,
+                 source_text="\n".join(lines))
+    return ex, (verify(ex) if picked else None), picked
 
 
 # --------------------------------------------------------------------------- results
@@ -363,7 +448,7 @@ def verification_record(ex: Example, res: Result, question: str | None = None) -
         "question": question if question is not None else ex.question,
         "answer": ex.answer, "source": ex.source, "example_id": ex.id,
         # exact source text, so quotations can be audited (DeBERTa/acceptance_checks/check_quote_exactness.py)
-        "source_text": ex.source_text or "\n".join(ex.passage),
+        "source_text": getattr(ex, "source_text", "") or "\n".join(ex.passage),
         "verifier": res.verifier, "versions": res.versions, "score_meaning": res.score_name,
         "summary": summary(res)["headline"],
         "claims": [{"n": c.index + 1, "text": c.text, "label": c.label, "status": STATUS[c.label],
