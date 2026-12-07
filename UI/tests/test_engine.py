@@ -161,6 +161,27 @@ class StakeholderView(unittest.TestCase):
         self.assertIn("not verified as true", rec["note"])
 
 
+class AcceptanceHandoff(unittest.TestCase):
+    """Chengyuan's UI handoff (DeBERTa/acceptance_checks/UI_HANDOFF.md)."""
+
+    def test_source_text_is_required_before_checking(self):
+        self.assertTrue(E.missing_input("Revenue was $5 million.", "  \n "))
+        self.assertTrue(E.missing_input("", "Revenue: $5 million."))
+        self.assertEqual(E.missing_input("Revenue was $5 million.", "Revenue: $5 million."), "")
+
+    def test_exported_quotes_pass_the_exactness_audit(self):
+        sys.path.insert(0, str(E.PROJECT / "DeBERTa" / "acceptance_checks"))
+        from check_quote_exactness import audit
+        source = ("  Atlas Corp.\u2019s revenue in 2024 was $20,000 million.  \r\n\n"
+                  + " ".join(["Operating income rose to \u20ac1.2 billion in 2024."] * 12) + "\nNet loss was $3 million.")
+        ex = E.custom_example("Atlas Corp.\u2019s revenue in 2024 was $20,000 million. Net loss was $4 million.", source)
+        for verify in (E.verify_baseline, E.DebertaVerifier(model=FakeDeberta()).verify):
+            rec = E.verification_record(ex, verify(ex))
+            self.assertEqual(rec["source_text"], source)
+            result = audit(rec, rec["source_text"])
+            self.assertEqual(result["status"], "PASS", result)
+
+
 @unittest.skipUnless(E.ragbench_available(), "RAGBench not downloaded")
 class RagbenchIds(unittest.TestCase):
     def test_ids_are_unique(self):

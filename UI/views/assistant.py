@@ -63,15 +63,19 @@ with st.container(border=True, key="card-s-input"):
             p = st.text_area("The source it cites (paste the passage, one line or sentence per line)", height=140,
                              placeholder="Meals & Beverages segment revenue for fiscal 2024: $5,258 million.\n"
                                          "Total revenues for fiscal 2024: $9,636 million.")
-            if st.form_submit_button("Check this answer", type="primary", icon=":material/verified_user:") and a.strip():
-                ss.s_custom = E.custom_example(a, p, q)
+            if st.form_submit_button("Check this answer", type="primary", icon=":material/verified_user:"):
+                missing = E.missing_input(a, p)
+                if missing:
+                    st.warning(missing)
+                else:
+                    ss.s_custom = E.custom_example(a, p, q)
         ex = ss.get("s_custom")
 
 if ex is None:
     st.info("Paste an AI answer and the source it cites, then press **Check this answer**.")
     st.stop()
 
-ok, _ = E.deberta_status()
+ok, off_reason = E.deberta_status()
 key = ("s", ex.id, ok, ex.answer, tuple(ex.passage))
 if ss.get("s_key") != key:
     with st.spinner("Checking each statement ..."):
@@ -130,6 +134,8 @@ def statement(c: E.ClaimResult) -> None:
             html_block('<div class="cc-quote"><small>From the source</small>Nothing in the source matches this '
                        'statement.</div>')
         if technical:
+            if not ok:
+                st.caption(f":orange[DeBERTa is not loaded ({off_reason}), so the rule-based baseline checked this.]")
             st.caption(f"{res.verifier} · {res.score_name}: {c.score:.2f}"
                        + (f" · rule `{c.rule}`" if c.rule else "") + f"  \n{md(c.explanation)}")
 

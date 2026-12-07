@@ -77,6 +77,7 @@ class Example:
     question: str = ""
     reference: dict[str, str] = field(default_factory=dict)  # claim text -> gold label (hidden by default)
     note: str = ""         # e.g. error type, shown only with the reference labels
+    source_text: str = ""  # the passage exactly as pasted (custom answers), saved in the record
 
 
 def _norm(text: str) -> str:
@@ -117,6 +118,16 @@ def ragbench_available() -> bool:
     return all((RAG / d / f"{RAG_SPLIT}.parquet").exists() for d in RAG_SUBSETS.values())
 
 
+def missing_input(answer: str, passage: str) -> str:
+    """Why a pasted answer can't be checked yet, or "" when it can. Without source text
+    every claim would come back Unsupported, so the interface asks for it before running."""
+    if not answer.strip():
+        return "Paste the AI answer first."
+    if not passage.strip():
+        return "Paste the source the answer cites. ClaimCheck checks statements against that source, so it needs the text."
+    return ""
+
+
 def custom_example(answer: str, passage: str, question: str = "") -> Example:
     lines = []
     for line in passage.split("\n"):
@@ -127,7 +138,7 @@ def custom_example(answer: str, passage: str, question: str = "") -> Example:
         else:
             lines.append(line.strip())
     return Example(id=f"custom-{uuid.uuid4().hex[:8]}", source="Pasted by the user", context="custom",
-                   answer=answer, passage=lines, question=question)
+                   answer=answer, passage=lines, question=question, source_text=passage)
 
 
 # --------------------------------------------------------------------------- results
@@ -351,6 +362,8 @@ def verification_record(ex: Example, res: Result, question: str | None = None) -
         "checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "question": question if question is not None else ex.question,
         "answer": ex.answer, "source": ex.source, "example_id": ex.id,
+        # exact source text, so quotations can be audited (DeBERTa/acceptance_checks/check_quote_exactness.py)
+        "source_text": ex.source_text or "\n".join(ex.passage),
         "verifier": res.verifier, "versions": res.versions, "score_meaning": res.score_name,
         "summary": summary(res)["headline"],
         "claims": [{"n": c.index + 1, "text": c.text, "label": c.label, "status": STATUS[c.label],

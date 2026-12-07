@@ -82,8 +82,12 @@ with tab_check:
                 p = st.text_area("Cited passage (one line or sentence per line)", height=150,
                                  placeholder="Meals & Beverages segment revenue for fiscal 2024: $5,258 million.\n"
                                              "Total revenues for fiscal 2024: $9,636 million.")
-                if st.form_submit_button("Check claims", type="primary", icon=":material/play_arrow:") and a.strip():
-                    ss.custom_example = E.custom_example(a, p, q)
+                if st.form_submit_button("Check claims", type="primary", icon=":material/play_arrow:"):
+                    missing = E.missing_input(a, p)
+                    if missing:
+                        st.warning(missing)
+                    else:
+                        ss.custom_example = E.custom_example(a, p, q)
         ex = ss.get("custom_example")
 
     if ex is None:
