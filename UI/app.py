@@ -1,8 +1,9 @@
-"""ClaimCheck interface. Three pages, switched from the top bar:
+"""ClaimCheck interface. Four pages, switched from the top bar:
 
   Ask               views/chat.py        chat: ask about a document, answer with citations, each statement checked
   Check an answer   views/assistant.py   what a stakeholder (analyst, investor) sees
   Review workbench  views/workbench.py   for the team and the user test
+  Walkthrough       views/walkthrough.py run a volunteer through Data/Walkthrough
 
     cd UI && ../.venv/bin/streamlit run app.py
 
@@ -24,4 +25,5 @@ st.navigation([
     st.Page("views/chat.py", title="Ask", icon=":material/forum:", default=True),
     st.Page("views/assistant.py", title="Check an answer", icon=":material/verified_user:"),
     st.Page("views/workbench.py", title="Review workbench", icon=":material/rule:"),
+    st.Page("views/walkthrough.py", title="Walkthrough", icon=":material/groups:"),
 ], position="top").run()

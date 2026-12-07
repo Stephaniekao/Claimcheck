@@ -226,6 +226,88 @@ def ask(question: str, lines: list[str], source: str, verify) -> tuple[Example, 
     return ex, (verify(ex) if picked else None), picked
 
 
+# --------------------------------------------------------------------------- walkthrough (Data/Walkthrough)
+# Wan Chi's walkthrough: six development answers (Inserted Error Set train split), each with two
+# errors, assigned to P01-P08 as "source only" or "source + ClaimCheck". The answer key is read
+# only to score the finished records; it is never shown in the interface.
+WALKTHROUGH = PROJECT / "Data" / "Walkthrough"
+WALKTHROUGH_OUT = Path(os.environ.get("CLAIMCHECK_WALKTHROUGH_DIR", PROJECT / "UI" / "feedback" / "walkthrough"))
+WALKTHROUGH_CONTEXT = "inserted"  # Inserted Error Set claims, so the Inserted thresholds (to confirm with Chengyuan)
+WITH_AI = "source + ClaimCheck"
+JUDGE = ["Correct", "Wrong", "Not sure"]
+RECORD_FIELDS = ["participant_id", "group", "answer_id", "condition", "errors_in_answer", "errors_caught",
+                 "false_flags", "time_seconds", "accepted_wrong_supported", "notes"]
+
+
+def walkthrough_available() -> bool:
+    return all((WALKTHROUGH / f).exists() for f in
+               ("walkthrough_answers.jsonl", "walkthrough_assignment.csv", "walkthrough_answer_key.csv"))
+
+
+def walkthrough_answers() -> dict[str, Example]:
+    out = {}
+    for line in (WALKTHROUGH / "walkthrough_answers.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            d = json.loads(line)
+            text = "\n".join(d["passages"])
+            out[d["answer_id"]] = Example(d["answer_id"], "Walkthrough", WALKTHROUGH_CONTEXT, d["answer"],
+                                          source_lines(text), d.get("question", ""), source_text=text)
+    return out
+
+
+def walkthrough_assignment() -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for r in pd.read_csv(WALKTHROUGH / "walkthrough_assignment.csv").to_dict("records"):
+        out.setdefault(r["participant_id"], []).append(r)
+    return out
+
+
+def _walkthrough_key() -> dict[str, list[dict]]:
+    key: dict[str, list[dict]] = {}
+    for r in pd.read_csv(WALKTHROUGH / "walkthrough_answer_key.csv").to_dict("records"):
+        key.setdefault(r["answer_id"], []).append(r)
+    return {k: sorted(v, key=lambda r: int(r["sentence_number"])) for k, v in key.items()}
+
+
+def walkthrough_record(task: dict, res: Result, judgments: list[str], seconds: float, note: str = "") -> tuple[dict, list[dict]]:
+    """One row of walkthrough_record_template.csv, plus the per-statement detail behind it.
+    errors_caught: wrong statements the participant marked Wrong. false_flags: correct statements
+    marked Wrong. accepted_wrong_supported (ClaimCheck condition only): wrong statements that
+    ClaimCheck labelled Supported and the participant marked Correct. "Not sure" counts as neither."""
+    gold = _walkthrough_key()[task["answer_id"]]
+    if [g["claim"] for g in gold] != [c.text for c in res.claims]:
+        raise ValueError(f"{task['answer_id']}: the split differs from the answer key")
+    shown = task["condition"] == WITH_AI
+    detail = []
+    for g, c, j in zip(gold, res.claims, judgments):
+        detail.append({"participant_id": task["participant_id"], "answer_id": task["answer_id"],
+                       "sentence_number": int(g["sentence_number"]), "condition": task["condition"],
+                       "claimcheck_label_shown": c.label if shown else None, "judgment": j,
+                       "gold": g["label"], "error_type": g["error_type"] if g["label"] != SUPPORTED else None})
+    wrong = [d for d in detail if d["gold"] != SUPPORTED]
+    row = {"participant_id": task["participant_id"], "group": task["group"], "answer_id": task["answer_id"],
+           "condition": task["condition"], "errors_in_answer": len(wrong),
+           "errors_caught": sum(d["judgment"] == "Wrong" for d in wrong),
+           "false_flags": sum(d["judgment"] == "Wrong" for d in detail if d["gold"] == SUPPORTED),
+           "time_seconds": round(seconds, 1),
+           "accepted_wrong_supported": (sum(d["judgment"] == "Correct" and d["claimcheck_label_shown"] == SUPPORTED
+                                            for d in wrong) if shown else ""),
+           "notes": note.strip()}
+    return row, detail
+
+
+def save_walkthrough(pid: str, rows: list[dict], detail: list[dict], verifier: str, out: Path | None = None) -> Path:
+    """Write <pid>_records.csv (template format) and <pid>_statements.jsonl. Real participant
+    records stay out of git (UI/feedback/ is ignored)."""
+    out = out or WALKTHROUGH_OUT
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows, columns=RECORD_FIELDS).to_csv(out / f"{pid}_records.csv", index=False)
+    with (out / f"{pid}_statements.jsonl").open("w", encoding="utf-8") as f:
+        for d in detail:
+            f.write(json.dumps({**d, "verifier": verifier, "ui": UI_VERSION}, ensure_ascii=False) + "\n")
+    return out / f"{pid}_records.csv"
+
+
 # --------------------------------------------------------------------------- results
 @dataclass
 class ClaimResult:

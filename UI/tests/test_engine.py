@@ -208,6 +208,44 @@ class Chat(unittest.TestCase):
         self.assertEqual(E.readable_lines(["[[not json"]), ["[[not json"])
 
 
+@unittest.skipUnless(E.walkthrough_available(), "Data/Walkthrough not pulled")
+class Walkthrough(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.answers, cls.plan = E.walkthrough_answers(), E.walkthrough_assignment()
+
+    def test_every_answer_splits_like_the_answer_key(self):
+        key = E._walkthrough_key()
+        for aid, ex in self.answers.items():
+            res = E.verify_baseline(ex)
+            self.assertEqual([c.text for c in res.claims], [g["claim"] for g in key[aid]], aid)
+
+    def test_scoring_one_answer(self):
+        task = {**self.plan["P01"][0], "participant_id": "P01"}   # W1, source + ClaimCheck
+        res = E.verify_baseline(self.answers[task["answer_id"]])
+        gold = [g["label"] for g in E._walkthrough_key()[task["answer_id"]]]
+        # mark every wrong statement Wrong, and one correct statement Wrong as well
+        first_ok = gold.index(E.SUPPORTED)
+        judged = ["Wrong" if g != E.SUPPORTED or i == first_ok else "Correct" for i, g in enumerate(gold)]
+        row, detail = E.walkthrough_record(task, res, judged, 42.04, " ok ")
+        self.assertEqual((row["errors_in_answer"], row["errors_caught"], row["false_flags"]), (2, 2, 1))
+        self.assertEqual((row["time_seconds"], row["notes"], row["accepted_wrong_supported"]), (42.0, "ok", 0))
+        self.assertEqual(list(row), E.RECORD_FIELDS)
+        self.assertEqual(len(detail), len(gold))
+
+    def test_source_only_hides_labels_and_save_writes_template(self):
+        task = {**self.plan["P02"][0], "participant_id": "P02"}   # W1, source only
+        res = E.verify_baseline(self.answers[task["answer_id"]])
+        row, detail = E.walkthrough_record(task, res, ["Not sure"] * len(res.claims), 10)
+        self.assertEqual((row["errors_caught"], row["false_flags"], row["accepted_wrong_supported"]), (0, 0, ""))
+        self.assertTrue(all(d["claimcheck_label_shown"] is None for d in detail))
+        with tempfile.TemporaryDirectory() as d:
+            path = E.save_walkthrough("P02", [row], detail, res.verifier, Path(d))
+            self.assertEqual(list(pd.read_csv(path).columns), E.RECORD_FIELDS)
+            template = pd.read_csv(E.WALKTHROUGH / "walkthrough_record_template.csv")
+            self.assertEqual(list(template.columns), E.RECORD_FIELDS)
+
+
 @unittest.skipUnless(E.ragbench_available(), "RAGBench not downloaded")
 class RagbenchIds(unittest.TestCase):
     def test_ids_are_unique(self):
