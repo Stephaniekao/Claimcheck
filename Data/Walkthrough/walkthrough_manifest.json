@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-07T04:40:47+00:00",
+  "created_by": "Wan Chi Kao",
+  "source": "Inserted Error Set v2, train split only",
+  "evidence_version": "1.0.0",
+  "input_sha256": {
+    "general_claims_300.csv": "120ced12a734836d59cb371010aa8ba74e84302db341545bb5f80c2fe7803f0a",
+    "storyboard_b_100.csv": "ea859d53027524c2f30d3d2b2b23db0b2b30ca27bc36d5a0443114b9234b94a6",
+    "source_snapshots.zip": "f80fafd6a57d209a97bef9fa660888f62ef37ad605811d8611db0a824301c92e"
+  },
+  "seed": 2026,
+  "participants_planned": 8,
+  "files": {
+    "walkthrough_answers.jsonl": "f6e6726fece4ecd83bc15971be59bc4daabd655a512af90b7b478ddbfec09f8f",
+    "walkthrough_answer_key.csv": "7e6e3eb37e5b6a495061b6a54ea18e94f581377985f01eeda36bc48df74e3f72",
+    "walkthrough_assignment.csv": "0f26192d5760665d75ac45ff92717e3cf551c898c0fe5df30f66cf5621d5f465",
+    "walkthrough_record_template.csv": "9d01b8f07b5de424c549347d2d412abbd324ff3645d02b5decdd2fc8bdc592cf"
+  }
+}
