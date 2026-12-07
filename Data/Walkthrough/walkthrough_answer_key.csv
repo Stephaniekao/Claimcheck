@@ -1,0 +1,31 @@
+answer_id,sentence_number,claim,label,error_type,claim_id,subset,ticker
+W1,1,"Tesla, Inc.'s gross profit for the fiscal period ended 2025-12-31 was USD 17,094.000 million.",Supported,Supported,SEC-TSLA-02,general,TSLA
+W1,2,"Tesla, Inc.'s stockholders equity for the fiscal period ended 2025-12-31 was USD 83,295.132 million.",Unsupported,Small Numerical,SEC-TSLA-06,general,TSLA
+W1,3,"Tesla, Inc.'s operating income for the fiscal period ended 2024-12-31 was USD 4,355.000 million.",Unsupported,Temporal,SEC-TSLA-08,general,TSLA
+W1,4,"Tesla, Inc.'s net income for the fiscal period ended 2025-12-31 was USD 3,794.000 million.",Supported,Supported,SEC-TSLA-03,general,TSLA
+W1,5,"Tesla, Inc.'s cash and cash equivalents for the fiscal period ended 2025-12-31 was USD 16,513.000 million.",Supported,Supported,SEC-TSLA-04,general,TSLA
+W2,1,"Palantir Technologies Inc.'s current liabilities for the fiscal period ended 2025-12-31 was USD 1,175.581 million.",Supported,Supported,SEC-PLTR-01,general,PLTR
+W2,2,Palantir Technologies Inc.'s net cash from financing activities for the fiscal period ended 2025-12-31 was USD -29.610 million.,Unsupported,Transposed Digits,SEC-PLTR-07,general,PLTR
+W2,3,"Palantir Technologies Inc.'s current assets for the fiscal period ended 2025-12-31 was USD 8,358.174 million.",Supported,Supported,SEC-PLTR-05,general,PLTR
+W2,4,"Palantir Technologies Inc.'s revenue for the fiscal period ended 2025-12-31 was USD 4,475.446 million.",Supported,Supported,SEC-PLTR-02,general,PLTR
+W2,5,"Palantir Technologies Inc.'s net cash from investing activities for the fiscal period ended 2025-12-31 was USD 1,414.015 million.",Unsupported,Metric Confusion,SEC-PLTR-09,general,PLTR
+W3,1,"TARGET CORP's net income for the fiscal period ended 2026-01-31 was USD 3,705.000 million.",Supported,Supported,SEC-TGT-01,general,TGT
+W3,2,"TARGET CORP's cost of revenue for the fiscal period ended 2026-01-31 was USD 75,511.000 million.",Supported,Supported,SEC-TGT-04,general,TGT
+W3,3,"TARGET CORP's net cash from financing activities for the fiscal period ended 2026-01-31 was USD -2,187.000 billion.",Unsupported,Unit,SEC-TGT-10,general,TGT
+W3,4,"TARGET CORP's net cash from operating activities for the fiscal period ended 2026-01-31 was USD 6,789.045 million.",Unsupported,Small Numerical,SEC-TGT-06,general,TGT
+W3,5,"TARGET CORP's current assets for the fiscal period ended 2026-01-31 was USD 20,005.000 million.",Supported,Supported,SEC-TGT-05,general,TGT
+W4,1,"AMERICAN ELECTRIC POWER CO INC's stockholders equity for the fiscal period ended 2025-12-31 was USD 31,138.000 million.",Supported,Supported,SEC-AEP-02,general,AEP
+W4,2,"AMERICAN ELECTRIC POWER CO INC's current assets for the fiscal period ended 2025-12-31 was USD 6,052.000 million.",Supported,Supported,SEC-AEP-04,general,AEP
+W4,3,"AMERICAN ELECTRIC POWER CO INC's net cash from investing activities for the fiscal period ended 2025-12-31 was USD -11,939.000 million.",Supported,Supported,SEC-AEP-03,general,AEP
+W4,4,"AMERICAN ELECTRIC POWER CO INC's net cash from financing activities for the fiscal period ended 2025-12-31 was USD 5,107.000 million.",Unsupported,Transposed Digits,SEC-AEP-07,general,AEP
+W4,5,"AMERICAN ELECTRIC POWER CO INC's total assets for the fiscal period ended 2024-12-31 was USD 114,460.000 million.",Unsupported,Temporal,SEC-AEP-08,general,AEP
+W5,1,"VALERO ENERGY CORP/TX's revenue for the fiscal period ended 2025-12-31 was USD 122,687.000 billion.",Unsupported,Unit,SEC-VLO-10,general,VLO
+W5,2,"VALERO ENERGY CORP/TX's net cash from financing activities for the fiscal period ended 2025-12-31 was USD -4,182.000 million.",Supported,Supported,SEC-VLO-05,general,VLO
+W5,3,"VALERO ENERGY CORP/TX's current liabilities for the fiscal period ended 2025-12-31 was USD 14,109.000 million.",Supported,Supported,SEC-VLO-04,general,VLO
+W5,4,"VALERO ENERGY CORP/TX's net income for the fiscal period ended 2025-12-31 was USD 4,688.000 million.",Unsupported,Metric Confusion,SEC-VLO-09,general,VLO
+W5,5,"VALERO ENERGY CORP/TX's operating income for the fiscal period ended 2025-12-31 was USD 3,181.000 million.",Supported,Supported,SEC-VLO-01,general,VLO
+W6,1,"CUMMINS INC's EngineMember revenue for the fiscal period ended 2025-12-31 represented the company's entire revenue of USD 10,875,000,000.",Unsupported,Segment vs Total Revenue,SB-CMI-04,storyboard_b,CMI
+W6,2,"CUMMINS INC's PowerSystemsMember revenue for the fiscal period ended 2025-12-31 represented the company's entire revenue of USD 7,463,000,000.",Unsupported,Segment vs Total Revenue,SB-CMI-05,storyboard_b,CMI
+W6,3,"CUMMINS INC's AcceleraMember segment revenue for the fiscal period ended 2025-12-31 was USD 460,000,000.",Supported,Supported Segment Revenue,SB-CMI-S01,storyboard_b,CMI
+W6,4,"CUMMINS INC's ComponentsMember segment revenue for the fiscal period ended 2025-12-31 was USD 10,149,000,000.",Supported,Supported Segment Revenue,SB-CMI-S02,storyboard_b,CMI
+W6,5,"CUMMINS INC's DistributionMember segment revenue for the fiscal period ended 2025-12-31 was USD 12,405,000,000.",Supported,Supported Segment Revenue,SB-CMI-S03,storyboard_b,CMI

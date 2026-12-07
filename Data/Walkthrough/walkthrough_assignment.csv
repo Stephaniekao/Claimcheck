@@ -1,0 +1,49 @@
+participant_id,group,answer_id,condition
+P01,A,W1,source + ClaimCheck
+P01,A,W2,source + ClaimCheck
+P01,A,W3,source + ClaimCheck
+P01,A,W4,source only
+P01,A,W5,source only
+P01,A,W6,source only
+P02,B,W1,source only
+P02,B,W2,source only
+P02,B,W3,source only
+P02,B,W4,source + ClaimCheck
+P02,B,W5,source + ClaimCheck
+P02,B,W6,source + ClaimCheck
+P03,A,W1,source + ClaimCheck
+P03,A,W2,source + ClaimCheck
+P03,A,W3,source + ClaimCheck
+P03,A,W4,source only
+P03,A,W5,source only
+P03,A,W6,source only
+P04,B,W1,source only
+P04,B,W2,source only
+P04,B,W3,source only
+P04,B,W4,source + ClaimCheck
+P04,B,W5,source + ClaimCheck
+P04,B,W6,source + ClaimCheck
+P05,A,W1,source + ClaimCheck
+P05,A,W2,source + ClaimCheck
+P05,A,W3,source + ClaimCheck
+P05,A,W4,source only
+P05,A,W5,source only
+P05,A,W6,source only
+P06,B,W1,source only
+P06,B,W2,source only
+P06,B,W3,source only
+P06,B,W4,source + ClaimCheck
+P06,B,W5,source + ClaimCheck
+P06,B,W6,source + ClaimCheck
+P07,A,W1,source + ClaimCheck
+P07,A,W2,source + ClaimCheck
+P07,A,W3,source + ClaimCheck
+P07,A,W4,source only
+P07,A,W5,source only
+P07,A,W6,source only
+P08,B,W1,source only
+P08,B,W2,source only
+P08,B,W3,source only
+P08,B,W4,source + ClaimCheck
+P08,B,W5,source + ClaimCheck
+P08,B,W6,source + ClaimCheck
