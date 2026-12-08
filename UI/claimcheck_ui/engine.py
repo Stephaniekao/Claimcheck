@@ -545,6 +545,7 @@ CAMPBELL_ANSWER = ("In fiscal 2024, Campbell's total revenue was $5.26 billion. 
                    "Meals & Beverages segment revenue was $5,258 million. "
                    "The Snacks segment represented about 45% of total revenue.")
 RAGBENCH_DEMOS = [("FinQA", "finqa_8257"), ("TAT-QA", "finqa_validation_1594")]
+WALKTHROUGH_DEMOS = ["W6", "W1"]
 
 
 def demo_examples() -> list[Example]:
@@ -557,6 +558,12 @@ def demo_examples() -> list[Example]:
                for ln in sb.passage]
     out = [Example("demo-campbell", "Campbell's FY2024 Form 10-K (segment revenue)", "inserted", CAMPBELL_ANSWER,
                    passage, "What was Campbell's revenue in fiscal 2024, and how much came from Snacks?")]
+    if walkthrough_available():  # preselected showcase cases: W6 (Storyboard B check), W1 (false alarm)
+        wt = walkthrough_answers()
+        for aid in WALKTHROUGH_DEMOS:
+            x = wt[aid]
+            out.append(Example(f"demo-walkthrough-{aid}", f"Walkthrough {aid} (Inserted Error Set source)",
+                               x.context, x.answer, x.passage, x.question, source_text=x.source_text))
     if ragbench_available():
         for subset, rid in RAGBENCH_DEMOS:
             out += [x for x in ragbench_examples(subset) if x.id == rid][:1]
