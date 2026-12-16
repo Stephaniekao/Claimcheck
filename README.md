@@ -108,6 +108,31 @@ bash run_seeds.sh
 
 Its final test was also run once, and `Classical/outputs/final_test/final_test_lock.json` stops it from running again.
 
+### Quick checks per method
+
+Each method has its own smoke check. None of them touches a test split. A single command that regenerates the full comparison table below has not been built: the table comes from the saved, once-only test results of each method.
+
+```bash
+# Baseline: unit tests + Inserted Error Set smoke test, a few seconds, no downloads
+./run_all.sh --quick
+
+# Classical: unit tests, then tuning on a small stratified sample (needs Data/RAGBench/;
+# scores are not meaningful; files are saved under sample names, the full-data files are kept)
+cd Classical && pip install -r requirements.txt \
+  && python -m unittest discover -s tests -p "test_*.py" \
+  && python -m claimcheck_classical.training.tune && cd ..
+
+# DeBERTa: unit tests (no GPU), then a ~5 min training smoke run that saves nothing
+python -m unittest discover DeBERTa/tests
+python DeBERTa/train.py --smoke
+
+# Cross-method precision-recall tables and curves from the saved per-claim scores, ~10 s
+python Evaluation/precision_recall.py
+python -m unittest discover Evaluation/tests
+```
+
+The interface has its own tests (`python -m unittest discover UI/tests`), and `python UI/monitor.py` runs the deployment checks in [MONITORING.md](MONITORING.md).
+
 Don't run `--final-test` yourself: each test split is used once, and `run_ragbench.py --final-test` refuses to run again. Train/validation runs rewrite the train/validation files in `Baseline/outputs/` but keep the logged test results. Every results JSON records the commit, the dataset version and the hardware that produced it.
 
 On macOS with the python.org build of Python, `urllib` downloads in the notebook can fail with `CERTIFICATE_VERIFY_FAILED`. Run *Install Certificates.command* in your Python folder, or use `fetch_ragbench.py`, which downloads with `curl`.
