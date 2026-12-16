@@ -42,7 +42,34 @@ DeBERTa seed 1 alone: Inserted v2 R / P / F1 0.98 / 0.91 / 0.94, ECE 0.056; RAGB
 
 - **Shadow first:** the rule-based baseline stays live and every Unsupported or Uncertain claim goes to a reviewer. DeBERTa runs in shadow on the same claims; its labels are logged, not shown, and compared with reviewer decisions.
 - **Canary next:** if DeBERTa agrees with reviewers better than the baseline, show its labels on a small share of traffic, then grow.
+
+### Promotion gate (numbers added 14 Dec 2026, after results were seen)
+
+The Week 10 plan gave the gate in words only. These numbers make it checkable; they were written after the Week 11 and Week 13 results, so they are a stated plan, not a pre-registered test.
+
+| Stage | Audience | Promote when (all must hold) | Minimum n |
+|---|---|---|---|
+| Shadow | The team; reviewers see baseline labels only | Strict recall on reviewer-confirmed errors ≥ 0.80 | 100 reviewed statements in total |
+| | | Storyboard B (segment shown as total) recall ≥ 0.80 | 25 segment-as-total errors |
+| | | False-alarm rate on correct **general** claims ≤ 0.30 (the Week 9 weak group: 4/15 on the Inserted test, 9/15 in the walkthrough) | 50 correct general claims |
+| | | Agreement with reviewers at least as high as the baseline's | same statements as above |
+| Canary | A small group of analysts sees DeBERTa labels | Disagree rate ≤ 0.30 in `UI/monitor.py`, canary passing | 50 Agree/Disagree reviews |
+| General use | Analysts | Same as canary, held for two drift windows | 100 reviews |
+
+Status: still in shadow. The false-alarm condition is not met (9/15 in the walkthrough).
 - **Rollback:** the baseline is deterministic and has no weights, so it is the fallback at any time.
+
+### Rollback rehearsal log
+
+How: start the app with `CLAIMCHECK_DEBERTA_CHECKPOINT` pointing at a folder that does not exist (nothing is deleted), then check a known input. Expected: the notice "DeBERTa is not loaded", every result labelled *Rule-based baseline*, and the known labels below.
+
+| Date | Version | Known input | Expected output | Observed | Time |
+|---|---|---|---|---|---|
+| 7 Dec 2026 | `week13-demo` (`9c6b3e7`) | Campbell demo answer (`SB-CPB-01` source) | Statement 1 Unsupported; 2 and 3 Supported; 4 Uncertain | As expected, with the notice | Not timed |
+| 8 Dec 2026 | `week13-demo` (`9c6b3e7`) | Walkthrough W6 (Cummins), live in the Week 13 demo | Unsupported, Unsupported, Supported, Supported, Supported | As expected, with the notice | Live, about 2 min including explanation |
+| 14 Dec 2026 | `1e11088` (UI code unchanged since `week13-demo`) | Walkthrough W6 (Cummins) | Unsupported, Unsupported, Supported, Supported, Supported | As expected; notice "checkpoint folder not found" | App up in 0.8 s; W6 checked in 2.7 s |
+
+Rolling forward again is the same command without the variable; `UI/monitor.py` then passes its canary.
 
 ## 5. Before the Final Showcase
 
